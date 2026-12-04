@@ -152,12 +152,17 @@
 /* Let the framing film fill the mobile screen; desktop retains its original layout. */
 @media (max-width: 650px) {
   .overlay[data-print-notice] {
+    --framing-header-clearance: 3rem;
+    top: var(--framing-header-clearance);
     display: block;
     padding: 0;
   }
+  .overlay[data-print-notice] .background {
+    top: var(--framing-header-clearance);
+  }
   .panel[data-print-notice] {
     max-width: none;
-    min-height: 100svh;
+    min-height: calc(100svh - var(--framing-header-clearance));
     margin: 0;
     padding: 0 0 36px;
     border: 0;
@@ -171,8 +176,8 @@
   .panel[data-print-notice] .framingPreview {
     justify-self: stretch;
     width: 100%;
-    height: 100vh;
-    height: 100svh;
+    height: calc(100vh - var(--framing-header-clearance));
+    height: calc(100svh - var(--framing-header-clearance));
     aspect-ratio: auto;
     border-radius: 0;
   }
