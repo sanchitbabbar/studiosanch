@@ -73,6 +73,21 @@ const printQualities: PrintQuality[] = [
 
 export const designs: Design[] = [
   {
+    id: 'elle-sait',
+    title: 'Elle sait',
+    titleEn: 'Elle sait',
+    descriptionFr: "Ce creux où sa peau et son intime ne font qu’un.",
+    descriptionEn: "That center where her skin and her innermost self are one.",
+    image: '/images/art-prints/elle-sait.webp',
+    thumbnail: '/images/art-prints/elle-sait-thumbnail-clean.webp',
+    year: '2026',
+    technique: "Œuvre d'art limitée",
+    basePrice: printSizes[0].price,
+    availablePieces: 5,
+    sizes: printSizes,
+    qualities: printQualities
+  },
+  {
     id: 'locean-de-sanch',
     title: 'Au cœur de son océan',
     titleEn: 'At the heart of her ocean',
