@@ -103,7 +103,7 @@ export const designs: Design[] = [
     id: 'locean-de-sanch',
     title: 'Au cœur de son océan',
     descriptionFr: "« Au creux de ses horizons s’ouvre une immensité que rien ne saurait contenir. Ses vagues portent l’invisible, de la plus tendre caresse à la plus souveraine des marées. Il connaît le courage des abysses, la grâce des courants, et l’art de se déployer sans jamais perdre son centre. Libre et insondable, il demeure, immuable. »",
-    descriptionEn: "In the depth of her horizons opens an immensity nothing could ever contain. Its waves carry the unseen, from the tenderest caress to the most sovereign of tides. It knows the courage of the depths, the grace of the currents, and the art of unfolding without ever losing its center. Free and unfathomable, it remains, immutable.",
+    descriptionEn: "In the depth of her horizons opens an immensity nothing could ever contain. Its waves carry the unseen, from the quietest caress to the most sovereign of tides. It knows the courage of the depths, the grace of the currents, and the art of unfolding without ever losing its center. Free and unfathomable, it remains, immutable.",
     image: '/images/art-prints/locean-de-sanch.webp',
     thumbnail: '/images/art-prints/locean-de-sanch-thumbnail-clean.webp',
     year: '2026',
