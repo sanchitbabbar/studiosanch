@@ -10,6 +10,26 @@ import { accessoryProducts, AccessoryProduct } from '../../../data/accessories';
 import ProductCheckoutModal from '../../../components/ProductCheckoutModal';
 import { useLanguage } from '../../../context/LanguageContext';
 
+type ArtbookMedia = { src: string; label: string; labelFr: string } & (
+  { type: 'video'; poster: string } | { type: 'image'; position: string }
+);
+
+const artbookMedia: ArtbookMedia[] = [
+  { type: 'video', src: '/Videos/sanch-artbook-editorial-film-web.mp4', poster: '/images/boutique/artbook-gallery/artbook-editorial-film-poster.webp', label: 'Editorial film', labelFr: 'Film éditorial' },
+  { type: 'video', src: '/Videos/sanch-artbook-film-03-web.mp4', poster: '/images/boutique/artbook-gallery/artbook-film-03-poster.webp', label: 'Artbook film', labelFr: 'Film du livre' },
+  { type: 'image', position: 'center 35%', src: '/images/boutique/artbook-gallery/artbook-alex-11.webp', label: "Portrait spread", labelFr: "Double page de portraits" },
+  { type: 'image', position: 'center 40%', src: '/images/boutique/artbook-gallery/artbook-alex-12.webp', label: "Arts et M\u00e9tiers spread", labelFr: "Double page Arts et Métiers" },
+  { type: 'image', position: 'center bottom', src: '/images/boutique/artbook-gallery/artbook-alex-15.webp', label: "Portrait detail", labelFr: "Détail du portrait" },
+  { type: 'image', position: 'center bottom', src: '/images/boutique/artbook-gallery/artbook-alex-16.webp', label: "Umbrella and Eiffel Tower spread", labelFr: "Double page parapluie et tour Eiffel" },
+  { type: 'image', position: 'center bottom', src: '/images/boutique/artbook-gallery/artbook-alex-17.webp', label: "Eiffel Tower detail", labelFr: "Détail de la tour Eiffel" },
+  { type: 'image', position: 'center 45%', src: '/images/boutique/artbook-gallery/artbook-alex-13.webp', label: "Studio drawing spread", labelFr: "Double page de dessins d’atelier" },
+  { type: 'image', position: 'center 50%', src: '/images/boutique/artbook-gallery/artbook-alex-07.webp', label: "Illustrated dress spread", labelFr: "Double page de robe illustrée" },
+  { type: 'image', position: 'center bottom', src: '/images/boutique/artbook-gallery/artbook-alex-09.webp', label: "Text page detail", labelFr: "Détail du texte" },
+  { type: 'image', position: 'center bottom', src: '/images/boutique/artbook-gallery/artbook-alex-14.webp', label: "Illustration detail", labelFr: "Détail d’illustration" },
+  { type: 'image', position: 'center bottom', src: '/images/boutique/artbook-gallery/artbook-alex-06.webp', label: "Front cover", labelFr: "Couverture" },
+  { type: 'image', position: 'center bottom', src: '/images/boutique/artbook-gallery/artbook-alex-10.webp', label: "Back cover", labelFr: "Quatrième de couverture" },
+];
+
 // Using imported AccessoryProduct type and accessoryProducts array from data/accessories.ts
 
 export default function ProductDetail() {
@@ -26,9 +46,15 @@ export default function ProductDetail() {
   const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
   const [allProductImages, setAllProductImages] = useState<string[]>([]);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [artbookFilmIndex, setArtbookFilmIndex] = useState(0);
+  const [artbookMediaIndex, setArtbookMediaIndex] = useState(0);
   const [isFilmPlaying, setIsFilmPlaying] = useState(false);
   const artbookFilmRef = useRef<HTMLVideoElement>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const currentArtbookMedia = artbookMedia[artbookMediaIndex];
+  const changeArtbookMedia = (direction: number) => {
+    setIsFilmPlaying(false);
+    setArtbookMediaIndex(index => (index + direction + artbookMedia.length) % artbookMedia.length);
+  };
   
   // Find the product and related products
   useEffect(() => {
@@ -44,7 +70,7 @@ export default function ProductDetail() {
       }
       setAllProductImages(productImages);
       setSelectedImage(productImages[0]);
-      setArtbookFilmIndex(0);
+      setArtbookMediaIndex(0);
       
       // Always include the belt product unless current product is the belt
       const beltProduct = accessoryProducts.find(p => p.id === 'belt-sanch');
@@ -103,7 +129,7 @@ export default function ProductDetail() {
     playFilm();
     film.addEventListener('canplay', playFilm, { once: true });
     return () => film.removeEventListener('canplay', playFilm);
-  }, [artbookFilmIndex, product?.id]);
+  }, [artbookMediaIndex, product?.id]);
   
   if (!product) {
     return (
@@ -115,14 +141,6 @@ export default function ProductDetail() {
 
   const productName = language === 'fr' && product.nameFr ? product.nameFr : product.name;
 
-  const artbookFilms = [
-    '/Videos/sanch-artbook-editorial-film-web.mp4',
-    '/Videos/sanch-artbook-film-03-web.mp4',
-  ];
-  const artbookPosters = [
-    '/images/boutique/artbook-gallery/artbook-editorial-film-poster.webp',
-    '/images/boutique/artbook-gallery/artbook-film-03-poster.webp',
-  ];
 
   return (
     <>
@@ -182,7 +200,7 @@ export default function ProductDetail() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 mb-32">
             {/* Left column - Product Images */}
             <motion.div 
-              className="md:col-span-6 flex flex-col space-y-8"
+              className="md:col-span-6 min-w-0 flex flex-col space-y-8"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -201,12 +219,29 @@ export default function ProductDetail() {
                 onMouseLeave={() => setIsZoomed(false)}
               >
                 {product?.id === 'artbook-main' ? (
-                  <div className="relative w-full h-full bg-[#080808]">
+                  <div
+                    className="relative w-full h-full bg-[#080808] touch-pan-y"
+                    onTouchStart={event => {
+                      const touch = event.touches[0];
+                      touchStart.current = { x: touch.clientX, y: touch.clientY };
+                    }}
+                    onTouchEnd={event => {
+                      if (!touchStart.current) return;
+                      const touch = event.changedTouches[0];
+                      const dx = touch.clientX - touchStart.current.x;
+                      const dy = touch.clientY - touchStart.current.y;
+                      touchStart.current = null;
+                      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) changeArtbookMedia(dx < 0 ? 1 : -1);
+                    }}
+                    onTouchCancel={() => { touchStart.current = null; }}
+                  >
+                    {currentArtbookMedia.type === 'video' ? (<>
+
                     <video
-                      key={artbookFilms[artbookFilmIndex]}
+                      key={currentArtbookMedia.src}
                       ref={artbookFilmRef}
-                      src={artbookFilms[artbookFilmIndex]}
-                      poster={artbookPosters[artbookFilmIndex]}
+                      src={currentArtbookMedia.src}
+                      poster={currentArtbookMedia.poster}
                       autoPlay
                       muted
                       loop
@@ -216,7 +251,7 @@ export default function ProductDetail() {
                       onPause={() => setIsFilmPlaying(false)}
                       onError={() => setIsFilmPlaying(false)}
                       className="w-full h-full object-cover"
-                      aria-label={`${language === 'fr' ? "Film éditorial du livre d’art SANCH" : 'SANCH artbook editorial film'} ${artbookFilmIndex + 1}`}
+                      aria-label={`${language === 'fr' ? "Film éditorial du livre d’art SANCH" : 'SANCH artbook editorial film'} ${artbookMediaIndex + 1}`}
                     />
 
                     <div className="pointer-events-none absolute inset-[1px] border border-white/[0.08] rounded-[5px]" />
@@ -241,6 +276,21 @@ export default function ProductDetail() {
                         </span>
                       )}
                     </button>
+                    </>) : (
+                      <Image
+                        key={currentArtbookMedia.src}
+                        src={currentArtbookMedia.src}
+                        alt={language === 'fr' ? currentArtbookMedia.labelFr : currentArtbookMedia.label}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-contain"
+                        style={{
+                          objectPosition: currentArtbookMedia.position,
+                          transform: 'scale(1.04)',
+                          transformOrigin: currentArtbookMedia.position,
+                        }}
+                      />
+                    )}
                   </div>
                 ) : selectedImage ? (
                   <div
@@ -299,25 +349,33 @@ export default function ProductDetail() {
               </div>
 
               {product?.id === 'artbook-main' && (
-                <div className="flex justify-center items-center gap-3 h-5">
-                  {artbookFilms.map((film, index) => (
-                    <button
-                      key={film}
-                      type="button"
-                      onClick={() => setArtbookFilmIndex(index)}
-                      aria-label={`${language === 'fr' ? 'Lire le film' : 'Play film'} ${index + 1}`}
-                      className="group flex h-5 items-center justify-center px-1"
-                    >
-                      <span className="sr-only">{`${language === 'fr' ? 'Film' : 'Film'} ${index + 1}`}</span>
-                      <span
-                        className={`block h-px transition-all duration-500 ease-out ${
-                          artbookFilmIndex === index
-                            ? 'w-8 bg-white/85'
-                            : 'w-4 bg-white/25 group-hover:w-6 group-hover:bg-white/55'
-                        }`}
-                      />
-                    </button>
-                  ))}
+                <div className="flex justify-center items-center gap-3 h-5" aria-label={language === 'fr' ? 'Galerie du livre' : 'Artbook gallery'}>
+                  {[-1, 0, 1].map(offset => {
+                    const index = (artbookMediaIndex + offset + artbookMedia.length) % artbookMedia.length;
+                    const media = artbookMedia[index];
+                    return (
+                      <button
+                        key={offset}
+                        type="button"
+                        onClick={() => { if (offset !== 0) changeArtbookMedia(offset); }}
+                        aria-label={offset === 0
+                          ? (language === 'fr' ? media.labelFr : media.label)
+                          : offset < 0
+                            ? (language === 'fr' ? 'Média précédent' : 'Previous media')
+                            : (language === 'fr' ? 'Média suivant' : 'Next media')}
+                        aria-current={offset === 0 ? 'true' : undefined}
+                        className="group flex h-5 items-center justify-center px-1"
+                      >
+                        <span
+                          className={`block h-px transition-all duration-500 ease-out ${
+                            offset === 0
+                              ? 'w-8 bg-white/85'
+                              : 'w-4 bg-white/25 group-hover:w-6 group-hover:bg-white/55'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
               )}
 
