@@ -300,7 +300,7 @@ export default function DesignGallery({ isOpen, onClose, initialDesignId, initia
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           priority={index < 3} // Prioritize first 3 designs
                           loading={index < 3 ? 'eager' : 'lazy'} // Lazy load designs below the fold
-                          className={`${design.id === 'lecho-de-sanch' ? 'object-contain bg-black' : 'object-cover'} transition-all duration-700 ${design.id === 'le-sillage-epure' ? 'scale-[1.08] group-hover:scale-[1.13]' : design.id === 'lecho-de-sanch' ? '' : 'group-hover:scale-105'} ${design.id === '1' ? 'scale-[1.07]' : ''} ${design.id === 'lencre-et-sa-trace' ? 'origin-bottom-right object-bottom' : ''}`}
+                          className={`${['lecho-de-sanch', 'evanescence'].includes(design.id) ? 'object-contain bg-black' : 'object-cover'} transition-all duration-700 ${design.id === 'le-sillage-epure' ? 'scale-[1.08] group-hover:scale-[1.13]' : ['lecho-de-sanch', 'evanescence'].includes(design.id) ? '' : 'group-hover:scale-105'} ${design.id === '1' ? 'scale-[1.07]' : ''} ${design.id === 'lencre-et-sa-trace' ? 'origin-bottom-right object-bottom' : ''}`}
                           style={['celle-qui-est', 'le-songe-oublie', 'locean-de-sanch'].includes(design.id) ? {objectPosition: 'bottom', transformOrigin: 'bottom right'} : design.id === '1' ? {objectPosition: 'center'} : {}}
                         />
                         <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">

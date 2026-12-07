@@ -73,6 +73,21 @@ const printQualities: PrintQuality[] = [
 
 export const designs: Design[] = [
   {
+    id: 'evanescence',
+    title: 'Évanescence',
+    titleEn: 'Evanescence',
+    descriptionFr: "« À mesure que se dissipent les voiles du passé et les murmures de l’esprit, elle épouse son origine. Sa sensualité ne doit rien au regard du monde — elle naît au centre de son cœur, telle une clarté nue qui affleure doucement à la surface. Délivrée de tout poids, elle rayonne du dedans, pure et insaisissable. »",
+    descriptionEn: "As the veils of the past and the murmurs of the mind dissolve, she embraces her origin. Her sensuality owes nothing to the gaze of the world—it is born at the center of her heart, like a bare clarity rising softly to the surface. Freed from all weight, she radiates from within, pure and elusive.",
+    image: '/images/art-prints/evanescence.webp',
+    thumbnail: '/images/art-prints/evanescence-thumbnail.webp',
+    year: '2026',
+    technique: "Œuvre d'art limitée",
+    basePrice: printSizes[0].price,
+    availablePieces: 5,
+    sizes: printSizes,
+    qualities: printQualities
+  },
+  {
     id: 'locean-de-sanch',
     title: 'L’océan de Sanch',
     titleEn: 'Ocean of Sanch',
