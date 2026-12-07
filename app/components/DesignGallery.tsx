@@ -22,6 +22,7 @@ function artworkTitle(design: Design, _language: string) {
 
 function ArtworkViews({ design, language }: { design: Design; language: string }) {
   const [framed, setFramed] = useState(false);
+  const [imageReady, setImageReady] = useState(false);
   const fr = language === 'fr';
   return (
     <div style={{ position: 'relative', overflow: 'hidden', height: '100%', display: 'grid', gridTemplateRows: 'minmax(0, 1fr) 44px', backgroundColor: framed ? '#fff' : '#000' }}>
@@ -32,7 +33,8 @@ function ArtworkViews({ design, language }: { design: Design; language: string }
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="relative h-full w-full shrink-0">
-          <Image src={design.image} alt={artworkTitle(design, language)} fill sizes="(max-width: 768px) 95vw, 50vw" className="object-contain" priority />
+          <Image src={design.thumbnail ?? design.image} alt="" aria-hidden="true" fill sizes="(max-width: 768px) 95vw, 50vw" className="object-contain" />
+          <Image src={design.displayImage ?? design.image} alt={artworkTitle(design, language)} fill sizes="(max-width: 768px) 95vw, 50vw" className="object-contain" style={{ opacity: imageReady ? 1 : 0 }} onLoad={() => setImageReady(true)} onError={event => { event.currentTarget.src = design.image; setImageReady(true); }} priority />
         </div>
         <div
           className="relative flex h-full w-full shrink-0 items-center justify-center p-10 md:p-16"
@@ -43,7 +45,7 @@ function ArtworkViews({ design, language }: { design: Design; language: string }
 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={design.image}
+            src={design.displayImage ?? design.image}
             alt={`${artworkTitle(design, language)} — ${fr ? 'vue encadrée' : 'framed view'}`}
             loading="lazy"
             className="relative block border-[4px] md:border-[8px] border-solid border-[#171717]"
@@ -289,6 +291,9 @@ export default function DesignGallery({ isOpen, onClose, initialDesignId, initia
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2 + index * 0.1, duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
                       className="group cursor-pointer"
+                      onPointerEnter={() => { const image = new window.Image(); image.src = design.displayImage ?? design.image; }}
+                      onFocus={() => { const image = new window.Image(); image.src = design.displayImage ?? design.image; }}
+                      onTouchStart={() => { const image = new window.Image(); image.src = design.displayImage ?? design.image; }}
                       onClick={() => setSelectedDesign(design)}
                     >
                       <div className="relative aspect-[3/4] overflow-hidden border border-white/5 mb-4 shadow-md shadow-black/40 hover:shadow-lg hover:shadow-black/30 transition-shadow duration-300">

@@ -21,6 +21,7 @@ export interface Design {
   basePrice: number;
   image: string;
   thumbnail?: string;
+  displayImage?: string;
   year: string;
   technique: string;
   sizes: PrintSize[];
@@ -73,6 +74,7 @@ const printQualities: PrintQuality[] = [
 export const designs: Design[] = [
   {
     id: 'deesse-suave',
+    displayImage: '/images/art-prints/deesse-suave-display.webp',
     title: 'Déesse suave',
     descriptionFr: "Son élan se devine à peine, comme le souffle d’une étoffe sur la peau. Elle sait sa lumière, autant qu’elle révère celle des autres.",
     descriptionEn: "Her pulse is barely sensed, like the breath of fabric against her skin. She knows her light, just as she reveres that of others.",
@@ -87,6 +89,7 @@ export const designs: Design[] = [
   },
   {
     id: 'elle-sait',
+    displayImage: '/images/art-prints/elle-sait-display.webp',
     title: 'Elle sait',
     descriptionFr: "Ce creux où sa peau et son intime ne font qu’un.",
     descriptionEn: "That center where her skin and her innermost self are one.",
@@ -101,6 +104,7 @@ export const designs: Design[] = [
   },
   {
     id: 'locean-de-sanch',
+    displayImage: '/images/art-prints/locean-de-sanch-display.webp',
     title: 'Au cœur de son océan',
     descriptionFr: "« Au creux de ses horizons s’ouvre une immensité que rien ne saurait contenir. Ses vagues portent l’invisible, de la plus tendre caresse à la plus souveraine des marées. Il connaît le courage des abysses, la grâce des courants, et l’art de se déployer sans jamais perdre son centre. Libre et insondable, il demeure, immuable. »",
     descriptionEn: "In the depth of her horizons opens an immensity nothing could ever contain. Its waves carry the unseen, from the quietest caress to the most sovereign of tides. It knows the courage of the depths, the grace of the currents, and the art of unfolding without ever losing its center. Free and unfathomable, it remains, immutable.",
@@ -115,6 +119,7 @@ export const designs: Design[] = [
   },
   {
     id: 'evanescence',
+    displayImage: '/images/art-prints/evanescence-display.webp',
     title: 'Évanescence',
     descriptionFr: "« À mesure que se dissipent les voiles du passé et les murmures de l’esprit, elle épouse son origine. Sa sensualité ne doit rien au regard du monde — elle naît au centre de son cœur, telle une clarté nue qui affleure doucement à la surface. Délivrée de tout poids, elle rayonne du dedans, pure et insaisissable. »",
     descriptionEn: "As the veils of the past and the murmurs of the mind dissolve, she embraces her origin. Her sensuality owes nothing to the gaze of the world—it is born at the center of her heart, like a bare clarity rising softly to the surface. Freed from all weight, she radiates from within, pure and elusive.",
@@ -129,6 +134,7 @@ export const designs: Design[] = [
   },
   {
     id: 'le-songe-oublie',
+    displayImage: '/images/art-prints/le-songe-oublie-display.webp',
     title: 'Le songe oublié',
     descriptionFr: "« L’encre a laissé naître celle-ci, parce que je n’aimais pas voir un cœur faire des compromis avec son désir de liberté et de création, comme celle qui m’a donné la vie avait dû le faire. »",
     descriptionEn: "The ink gave life to this one because I didn’t like seeing her heart compromise its desire for freedom and creativity, much like the one who gave me life had to.",
@@ -143,6 +149,7 @@ export const designs: Design[] = [
   },
   {
     id: 'lecho-de-sanch',
+    displayImage: '/images/art-prints/lecho-de-sanch-display.webp',
     title: 'L’écho de Sanch',
     descriptionFr: "« Elle, et son cœur — ce confident silencieux qui n’a jamais eu besoin de preuves, parce qu’au fond, il sait toujours. »",
     descriptionEn: "She, and her heart—that silent confidant that has never needed proof, because within, it always knows.",
@@ -157,6 +164,7 @@ export const designs: Design[] = [
   },
   {
     id: 'celle-qui-est',
+    displayImage: '/images/art-prints/celle-qui-est-display.webp',
     title: 'Celle Qui Est',
     descriptionFr: "À l’aube de son éclosion, elle demeure à l’origine silencieuse de tout ce qui révèle le cœur.",
     descriptionEn: "At the dawn of her emergence, she remains at the quiet origin of all that reveals the heart.",
@@ -341,6 +349,7 @@ export const designs: Design[] = [
   },
   {
     id: '5',
+    displayImage: '/images/art-prints/5-display.webp',
     title: "The Silent Secret",
     descriptionFr: "Un secret silencieux qui raconte, sans mot, la grâce et la délicatesse de celle qui la porte.",
     descriptionEn: "A whispered secret that reveals, without words, the elegance and the sensitivity of the one who treads in it.",
@@ -363,6 +372,7 @@ export const designs: Design[] = [
   },
   {
     id: '6',
+    displayImage: '/images/art-prints/6-display.webp',
     title: "Le Souffle de Sanch",
     descriptionFr: "Avant l'aurore et la tendresse de l'aube — la première onde du cœur à l'inspiration, l'écho à l'expiration. Entre retenir et lâcher prise, masculin ou féminin s'épanouissent au cœur : doux mais ferme, sensible, élégamment neutre. C'est la sensation qui sculpte perception et réaction, jusqu'à l'intimité d'un souffle — le souffle de Sanch.",
     descriptionEn: "Before dawn and in the tenderness of first light — the heart's first breath rises with the inhale, echoing softly with the exhale. Between holding on and letting go, masculine and feminine blossom within the heart: gentle yet firm, sensitive, elegantly neutral. It is sensation that shapes perception and response, leading to the intimacy of a delicate breath — the breath of Sanch.",
