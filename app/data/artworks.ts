@@ -16,7 +16,6 @@ export interface PrintQuality {
 export interface Design {
   id: string;
   title: string;
-  titleEn?: string;
   descriptionFr: string;
   descriptionEn: string;
   basePrice: number;
@@ -75,7 +74,6 @@ export const designs: Design[] = [
   {
     id: 'elle-sait',
     title: 'Elle sait',
-    titleEn: 'Elle sait',
     descriptionFr: "Ce creux où sa peau et son intime ne font qu’un.",
     descriptionEn: "That center where her skin and her innermost self are one.",
     image: '/images/art-prints/elle-sait.webp',
@@ -90,7 +88,6 @@ export const designs: Design[] = [
   {
     id: 'locean-de-sanch',
     title: 'Au cœur de son océan',
-    titleEn: 'At the heart of her ocean',
     descriptionFr: "« Au creux de ses horizons s’ouvre une immensité que rien ne saurait contenir. Ses vagues portent l’invisible, de la plus tendre caresse à la plus souveraine des marées. Il connaît le courage des abysses, la grâce des courants, et l’art de se déployer sans jamais perdre son centre. Libre et insondable, il demeure, immuable. »",
     descriptionEn: "In the depth of her horizons opens an immensity nothing could ever contain. Its waves carry the unseen, from the tenderest caress to the most sovereign of tides. It knows the courage of the depths, the grace of the currents, and the art of unfolding without ever losing its center. Free and unfathomable, it remains, immutable.",
     image: '/images/art-prints/locean-de-sanch.webp',
@@ -105,7 +102,6 @@ export const designs: Design[] = [
   {
     id: 'evanescence',
     title: 'Évanescence',
-    titleEn: 'Evanescence',
     descriptionFr: "« À mesure que se dissipent les voiles du passé et les murmures de l’esprit, elle épouse son origine. Sa sensualité ne doit rien au regard du monde — elle naît au centre de son cœur, telle une clarté nue qui affleure doucement à la surface. Délivrée de tout poids, elle rayonne du dedans, pure et insaisissable. »",
     descriptionEn: "As the veils of the past and the murmurs of the mind dissolve, she embraces her origin. Her sensuality owes nothing to the gaze of the world—it is born at the center of her heart, like a bare clarity rising softly to the surface. Freed from all weight, she radiates from within, pure and elusive.",
     image: '/images/art-prints/evanescence.webp',
@@ -134,7 +130,6 @@ export const designs: Design[] = [
   {
     id: 'lecho-de-sanch',
     title: 'L’écho de Sanch',
-    titleEn: 'Echo of Sanch',
     descriptionFr: "« Elle, et son cœur — ce confident silencieux qui n’a jamais eu besoin de preuves, parce qu’au fond, il sait toujours. »",
     descriptionEn: "She, and her heart—that silent confidant that has never needed proof, because within, it always knows.",
     image: '/images/art-prints/lecho-de-sanch-branded.webp',

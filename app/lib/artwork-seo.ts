@@ -5,7 +5,7 @@ export function artworkPaths(id: string) {
 }
 export function artworkMetadata(id: string, language: 'en' | 'fr') {
   const work = designs.find((item) => item.id === id)!;
-  const workTitle = language === 'en' ? work.titleEn ?? work.title : work.title;
+  const workTitle = work.title;
   const paths = artworkPaths(id), description = language === 'fr' ? work.descriptionFr : work.descriptionEn;
   const title = `${workTitle} — ${language === 'fr' ? 'Art et poésie, éditions signées' : 'Art, poetry and signed editions'} | Sanchit Babbar`;
   return { title: { absolute: title }, description,
@@ -16,7 +16,7 @@ export function artworkMetadata(id: string, language: 'en' | 'fr') {
 }
 export function artworkSchema(id: string, language: 'en' | 'fr') {
   const work = designs.find((item) => item.id === id)!;
-  const workTitle = language === 'en' ? work.titleEn ?? work.title : work.title;
+  const workTitle = work.title;
   const url = artworkPaths(id)[language];
   return { '@context': 'https://schema.org', '@type': 'VisualArtwork', '@id': `${url}#artwork`, url,
     name: workTitle, description: language === 'fr' ? work.descriptionFr : work.descriptionEn,

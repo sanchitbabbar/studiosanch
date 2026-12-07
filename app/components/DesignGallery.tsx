@@ -16,8 +16,8 @@ interface DesignGalleryProps {
   initialLanguage?: 'en' | 'fr';
 }
 
-function artworkTitle(design: Design, language: string) {
-  return language === 'en' ? design.titleEn ?? design.title : design.title;
+function artworkTitle(design: Design, _language: string) {
+  return design.title;
 }
 
 function ArtworkViews({ design, language }: { design: Design; language: string }) {
