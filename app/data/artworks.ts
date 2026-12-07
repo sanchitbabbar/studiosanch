@@ -72,6 +72,20 @@ const printQualities: PrintQuality[] = [
 
 export const designs: Design[] = [
   {
+    id: 'celle-qui-est',
+    title: 'Celle Qui Est',
+    descriptionFr: "À l’aube de son éclosion, elle demeure à l’origine silencieuse de tout ce qui révèle le cœur.",
+    descriptionEn: "At the dawn of her emergence, she remains at the quiet origin of all that reveals the heart.",
+    image: '/images/art-prints/celle-qui-est.webp',
+    thumbnail: '/images/art-prints/celle-qui-est-thumbnail.webp',
+    year: '2026',
+    technique: "Œuvre d'art limitée",
+    basePrice: printSizes[0].price,
+    availablePieces: 5,
+    sizes: printSizes,
+    qualities: printQualities
+  },
+  {
     id: 'lencre-et-sa-trace',
     title: 'L’encre et sa trace',
     descriptionFr: 'Il vient un moment où le cœur, ayant porté sa langueur bien trop longtemps, ne trouve plus d’espace dans son esseulement, se frayant doucement un chemin à travers les doigts, vers le papier pour y déposer sa trace, telles des gouttes de pluie sur une fenêtre.',
