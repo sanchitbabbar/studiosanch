@@ -16,6 +16,7 @@ export interface PrintQuality {
 export interface Design {
   id: string;
   title: string;
+  titleEn?: string;
   descriptionFr: string;
   descriptionEn: string;
   basePrice: number;
@@ -79,6 +80,21 @@ export const designs: Design[] = [
     image: '/images/art-prints/le-songe-oublie.webp',
     thumbnail: '/images/art-prints/le-songe-oublie-thumbnail.webp',
     year: '2026',
+    technique: "Œuvre d'art limitée",
+    basePrice: printSizes[0].price,
+    availablePieces: 5,
+    sizes: printSizes,
+    qualities: printQualities
+  },
+  {
+    id: 'lecho-de-sanch',
+    title: 'L’écho de Sanch',
+    titleEn: 'Echo of Sanch',
+    descriptionFr: "« Elle, et son cœur — ce confident silencieux qui n’a jamais eu besoin de preuves, parce qu’au fond, il sait toujours. »",
+    descriptionEn: "She, and her heart—that silent confidant that has never needed proof, because within, it always knows.",
+    image: '/images/art-prints/lecho-de-sanch.webp',
+    thumbnail: '/images/art-prints/lecho-de-sanch-thumbnail.webp',
+    year: '2025',
     technique: "Œuvre d'art limitée",
     basePrice: printSizes[0].price,
     availablePieces: 5,

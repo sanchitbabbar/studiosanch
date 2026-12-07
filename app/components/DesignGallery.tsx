@@ -16,6 +16,10 @@ interface DesignGalleryProps {
   initialLanguage?: 'en' | 'fr';
 }
 
+function artworkTitle(design: Design, language: string) {
+  return language === 'en' ? design.titleEn ?? design.title : design.title;
+}
+
 function ArtworkViews({ design, language }: { design: Design; language: string }) {
   const [framed, setFramed] = useState(false);
   const fr = language === 'fr';
@@ -28,7 +32,7 @@ function ArtworkViews({ design, language }: { design: Design; language: string }
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="relative h-full w-full shrink-0">
-          <Image src={design.image} alt={design.title} fill sizes="(max-width: 768px) 95vw, 50vw" className="object-contain" priority />
+          <Image src={design.image} alt={artworkTitle(design, language)} fill sizes="(max-width: 768px) 95vw, 50vw" className="object-contain" priority />
         </div>
         <div
           className="relative flex h-full w-full shrink-0 items-center justify-center p-10 md:p-16"
@@ -40,7 +44,7 @@ function ArtworkViews({ design, language }: { design: Design; language: string }
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={design.image}
-            alt={`${design.title} — ${fr ? 'vue encadrée' : 'framed view'}`}
+            alt={`${artworkTitle(design, language)} — ${fr ? 'vue encadrée' : 'framed view'}`}
             loading="lazy"
             className="relative block border-[4px] md:border-[8px] border-solid border-[#171717]"
             style={{
@@ -291,12 +295,12 @@ export default function DesignGallery({ isOpen, onClose, initialDesignId, initia
                         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 opacity-0 group-hover:opacity-100 transition-all duration-500 z-10" />
                         <Image
                           src={design.thumbnail ?? design.image}
-                          alt={design.title}
+                          alt={artworkTitle(design, language)}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           priority={index < 3} // Prioritize first 3 designs
                           loading={index < 3 ? 'eager' : 'lazy'} // Lazy load designs below the fold
-                          className={`object-cover transition-all duration-700 ${design.id === 'le-sillage-epure' ? 'scale-[1.08] group-hover:scale-[1.13]' : 'group-hover:scale-105'} ${design.id === '1' ? 'scale-[1.07]' : ''} ${design.id === 'lencre-et-sa-trace' ? 'origin-bottom-right object-bottom' : ''}`}
+                          className={`${design.id === 'lecho-de-sanch' ? 'object-contain bg-black' : 'object-cover'} transition-all duration-700 ${design.id === 'le-sillage-epure' ? 'scale-[1.08] group-hover:scale-[1.13]' : design.id === 'lecho-de-sanch' ? '' : 'group-hover:scale-105'} ${design.id === '1' ? 'scale-[1.07]' : ''} ${design.id === 'lencre-et-sa-trace' ? 'origin-bottom-right object-bottom' : ''}`}
                           style={['celle-qui-est', 'le-songe-oublie'].includes(design.id) ? {objectPosition: 'bottom'} : design.id === '1' ? {objectPosition: 'center'} : {}}
                         />
                         <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
@@ -305,7 +309,7 @@ export default function DesignGallery({ isOpen, onClose, initialDesignId, initia
                       </div>
                       
                       <div className="space-y-1 px-1">
-                        <h3 className="text-white/90 text-lg font-light">{design.title}</h3>
+                        <h3 className="text-white/90 text-lg font-light">{artworkTitle(design, language)}</h3>
                         <div className="flex justify-between items-center">
                           <p className="text-white/40 text-sm">{language === 'en' ? 'Artwork' : 'Œuvre d\'art'}, {design.year}</p>
                           <p className="text-white/70 text-sm">{language === 'en' ? `From €${design.basePrice}` : `À partir de €${design.basePrice}`}</p>
@@ -426,7 +430,7 @@ export default function DesignGallery({ isOpen, onClose, initialDesignId, initia
                             {language === 'en' ? 'Limited Edition' : 'Édition Limitée'}
                           </h5>
                         </div>
-                        <h3 className="text-white/95 text-2xl md:text-3xl font-light tracking-wide">{selectedDesign.title}</h3>
+                        <h3 className="text-white/95 text-2xl md:text-3xl font-light tracking-wide">{artworkTitle(selectedDesign, language)}</h3>
                         <p className="text-white/60 tracking-wide leading-relaxed whitespace-pre-line">{language === 'en' ? selectedDesign.descriptionEn : selectedDesign.descriptionFr}</p>
                       </div>
 
