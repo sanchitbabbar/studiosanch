@@ -72,6 +72,20 @@ const printQualities: PrintQuality[] = [
 
 export const designs: Design[] = [
   {
+    id: 'le-songe-oublie',
+    title: 'Le songe oublié',
+    descriptionFr: "« L’encre a laissé naître celle-ci, parce que je n’aimais pas voir un cœur faire des compromis avec son désir de liberté et de création, comme celle qui m’a donné la vie avait dû le faire. »",
+    descriptionEn: "The ink gave life to this one because I didn’t like seeing her heart compromise its desire for freedom and creativity, much like the one who gave me life had to.",
+    image: '/images/art-prints/le-songe-oublie.webp',
+    thumbnail: '/images/art-prints/le-songe-oublie-thumbnail.webp',
+    year: '2026',
+    technique: "Œuvre d'art limitée",
+    basePrice: printSizes[0].price,
+    availablePieces: 5,
+    sizes: printSizes,
+    qualities: printQualities
+  },
+  {
     id: 'celle-qui-est',
     title: 'Celle Qui Est',
     descriptionFr: "À l’aube de son éclosion, elle demeure à l’origine silencieuse de tout ce qui révèle le cœur.",
