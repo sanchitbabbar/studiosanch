@@ -72,6 +72,20 @@ const printQualities: PrintQuality[] = [
 
 export const designs: Design[] = [
   {
+    id: 'deesse-suave',
+    title: 'Déesse suave',
+    descriptionFr: "Son élan se devine à peine, comme le souffle d’une étoffe sur la peau. Elle sait sa lumière, autant qu’elle révère celle des autres.",
+    descriptionEn: "Her pulse is barely sensed, like the breath of fabric against skin. She knows her light, just as she reveres that of others.",
+    image: '/images/art-prints/deesse-suave.webp',
+    thumbnail: '/images/art-prints/deesse-suave-thumbnail.webp',
+    year: '2026',
+    technique: "Œuvre d'art limitée",
+    basePrice: printSizes[0].price,
+    availablePieces: 5,
+    sizes: printSizes,
+    qualities: printQualities
+  },
+  {
     id: 'elle-sait',
     title: 'Elle sait',
     descriptionFr: "Ce creux où sa peau et son intime ne font qu’un.",
