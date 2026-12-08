@@ -444,7 +444,7 @@ export default function DesignGallery({ isOpen, onClose, initialDesignId, initia
                         <div className="grid grid-cols-3 gap-4 text-sm">
                           <div className="space-y-1">
                             <p className="text-white/40 uppercase tracking-wider text-xs">{language === 'en' ? 'Technique' : 'Technique'}</p>
-                            <p className="text-white/80">{language === 'en' ? 'Tactile Monochromes' : 'Monochrome texturé'}</p>
+                            <p className="text-white/80">{selectedDesign.techniqueEn ? (language === 'en' ? selectedDesign.techniqueEn : selectedDesign.technique) : (language === 'en' ? 'Tactile Monochromes' : 'Monochrome texturé')}</p>
                           </div>
                           <div className="space-y-1">
                             <p className="text-white/40 uppercase tracking-wider text-xs">{language === 'en' ? 'Year' : 'Année'}</p>

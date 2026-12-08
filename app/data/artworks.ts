@@ -24,6 +24,7 @@ export interface Design {
   displayImage?: string;
   year: string;
   technique: string;
+  techniqueEn?: string;
   sizes: PrintSize[];
   qualities: PrintQuality[];
   availablePieces?: number;
@@ -81,7 +82,8 @@ export const designs: Design[] = [
     image: '/images/art-prints/deesse-suave.webp',
     thumbnail: '/images/art-prints/deesse-suave-thumbnail.webp',
     year: '2026',
-    technique: "Œuvre d'art limitée",
+    technique: 'Encre sur papier',
+    techniqueEn: 'Ink on paper',
     basePrice: printSizes[0].price,
     availablePieces: 5,
     sizes: printSizes,
@@ -111,7 +113,8 @@ export const designs: Design[] = [
     image: '/images/art-prints/locean-de-sanch.webp',
     thumbnail: '/images/art-prints/locean-de-sanch-thumbnail-clean.webp',
     year: '2026',
-    technique: "Œuvre d'art limitée",
+    technique: 'Encre sur papier',
+    techniqueEn: 'Ink on paper',
     basePrice: printSizes[0].price,
     availablePieces: 5,
     sizes: printSizes,
@@ -141,7 +144,8 @@ export const designs: Design[] = [
     image: '/images/art-prints/le-songe-oublie.webp',
     thumbnail: '/images/art-prints/le-songe-oublie-thumbnail-clean.webp',
     year: '2026',
-    technique: "Œuvre d'art limitée",
+    technique: 'Encre sur papier',
+    techniqueEn: 'Ink on paper',
     basePrice: printSizes[0].price,
     availablePieces: 5,
     sizes: printSizes,
@@ -171,7 +175,8 @@ export const designs: Design[] = [
     image: '/images/art-prints/celle-qui-est.webp',
     thumbnail: '/images/art-prints/celle-qui-est-thumbnail-clean.webp',
     year: '2026',
-    technique: "Œuvre d'art limitée",
+    technique: 'Encre sur papier',
+    techniqueEn: 'Ink on paper',
     basePrice: printSizes[0].price,
     availablePieces: 5,
     sizes: printSizes,

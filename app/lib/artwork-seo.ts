@@ -20,6 +20,7 @@ export function artworkSchema(id: string, language: 'en' | 'fr') {
   const url = artworkPaths(id)[language];
   return { '@context': 'https://schema.org', '@type': 'VisualArtwork', '@id': `${url}#artwork`, url,
     name: workTitle, description: language === 'fr' ? work.descriptionFr : work.descriptionEn,
+    ...(work.techniqueEn ? { artMedium: language === 'fr' ? work.technique : work.techniqueEn } : {}),
     image: new URL(work.image, artworkOrigin).href, dateCreated: work.year, inLanguage: language,
     creator: { '@type': 'Person', '@id': 'https://sanchitbabbar.com/#person', name: 'Sanchit Babbar', url: 'https://sanchitbabbar.com/' },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
