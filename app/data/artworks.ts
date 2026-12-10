@@ -101,7 +101,7 @@ const catalogueDesigns: Design[] = [
     technique: 'Tirage d’art · Dessin à la main',
     techniqueEn: 'Tirage d’art · Dessin à la main',
     basePrice: printSizes[0].price,
-    availablePieces: 3,
+    availablePieces: 5,
     sizes: printSizes,
     qualities: printQualities
   },
@@ -133,7 +133,7 @@ const catalogueDesigns: Design[] = [
     technique: 'Tirage d’art · Dessin à la main',
     techniqueEn: 'Tirage d’art · Dessin à la main',
     basePrice: printSizes[0].price,
-    availablePieces: 3,
+    availablePieces: 5,
     sizes: printSizes,
     qualities: printQualities
   },
@@ -165,7 +165,7 @@ const catalogueDesigns: Design[] = [
     technique: 'Tirage d’art · Dessin à la main',
     techniqueEn: 'Tirage d’art · Dessin à la main',
     basePrice: printSizes[0].price,
-    availablePieces: 3,
+    availablePieces: 5,
     sizes: printSizes,
     qualities: printQualities
   },
@@ -212,7 +212,7 @@ const catalogueDesigns: Design[] = [
     basePrice: 4850,
     sizes: printSizes,
     qualities: printQualities,
-    availablePieces: 5,
+    availablePieces: 3,
   },
   {
     "id": "le-sillage-epure",
@@ -238,7 +238,7 @@ const catalogueDesigns: Design[] = [
     technique: 'Tirage d’art · Dessin à la main',
     techniqueEn: 'Tirage d’art · Dessin à la main',
     "basePrice": 4850,
-    "availablePieces": 5,
+    "availablePieces": 3,
     sizes: printSizes,
     qualities: printQualities
   },
@@ -252,7 +252,7 @@ const catalogueDesigns: Design[] = [
     technique: 'Tirage d’art · Dessin à la main',
     techniqueEn: 'Tirage d’art · Dessin à la main',
     basePrice: 4850,
-    availablePieces: 5,
+    availablePieces: 3,
     sizes: printSizes,
     qualities: printQualities
   },
