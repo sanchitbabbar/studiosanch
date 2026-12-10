@@ -72,7 +72,7 @@ const printQualities: PrintQuality[] = [
   }
 ];
 
-export const designs: Design[] = [
+const catalogueDesigns: Design[] = [
   {
     id: 'deesse-suave',
     displayImage: '/images/art-prints/deesse-suave-display.webp',
@@ -465,3 +465,20 @@ export const designs: Design[] = [
     availablePieces: 4,
   },
 ];
+
+// Keep every existing size, price and framed availability intact.
+export const designs: Design[] = catalogueDesigns.map((design) => {
+  const hasFramedEdition = design.sizes.some((size) => size.recommended.startsWith('Framed'));
+  const printOnly: PrintSize = {
+    id: 'print-40x60',
+    dimensions: '40 × 60 cm',
+    price: 4475,
+    recommended: 'Unframed fine art print',
+    availability: hasFramedEdition ? 'sold-out' : 'in-stock',
+  };
+  return {
+    ...design,
+    basePrice: hasFramedEdition ? design.basePrice : printOnly.price,
+    sizes: [printOnly, ...design.sizes],
+  };
+});
