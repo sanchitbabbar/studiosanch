@@ -491,7 +491,7 @@ export const designs: Design[] = catalogueDesigns.map((design) => {
     id: 'print-40x60',
     dimensions: '40 × 60 cm',
     price: 4475,
-    recommended: 'Unframed fine art print',
+    recommended: 'Distinctive presence',
     availability: hasFramedEdition ? 'sold-out' : 'in-stock',
   };
   return {

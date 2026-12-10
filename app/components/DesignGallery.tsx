@@ -508,7 +508,7 @@ export default function DesignGallery({ isOpen, onClose, initialDesignId, initia
                                     {language === 'en' ? (
                                       size.recommended
                                     ) : (
-                                      size.id === 'print-40x60' ? 'Tirage d’art sans cadre' :
+                                      size.id === 'print-40x60' ? 'Une présence discrète' :
                                       size.id === 'framed-60x80' ? 'Encadrée en noir · verre antireflet UV 70 %' :
                                       size.id === 'xs' ? 'Encadrée en noir · verre antireflet UV 70 %' :
                                       size.id === 'small' ? 'Parfait pour les espaces intimes et collections privées' :
