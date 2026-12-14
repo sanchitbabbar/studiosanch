@@ -74,6 +74,22 @@ const printQualities: PrintQuality[] = [
 
 const catalogueDesigns: Design[] = [
   {
+    id: 'celle-qui-voit-la-reine',
+    title: 'Celle Qui Voit la Reine',
+    descriptionFr: "Sans jamais chercher de couronne, elle porte le cœur ouvert de celle qui sait en chacun une reine.",
+    descriptionEn: "Without ever seeking a crown, she carries the open heart of one who knows a queen resides in everyone.",
+    image: '/images/art-prints/celle-qui-voit-la-reine.webp',
+    displayImage: '/images/art-prints/celle-qui-voit-la-reine-display.webp',
+    thumbnail: '/images/art-prints/celle-qui-voit-la-reine-thumbnail.webp',
+    year: '2026',
+    technique: 'Tirage d’art · Dessin à la main',
+    techniqueEn: 'Tirage d’art · Dessin à la main',
+    basePrice: printSizes[0].price,
+    availablePieces: 5,
+    sizes: printSizes,
+    qualities: printQualities,
+  },
+  {
     id: 'deesse-suave',
     displayImage: '/images/art-prints/deesse-suave-display.webp',
     title: 'Déesse suave',
