@@ -1,3 +1,4 @@
 import AuctionSearchEntry from '../../../components/AuctionSearchEntry';
-export const metadata = { title: 'Celle qui se connaît — Original artwork', alternates: { canonical: 'https://studiosanch.com/originals/celle-qui-se-connait/' } };
-export default function Page() { return <AuctionSearchEntry language="en" initialArtwork={0} />; }
+import { originalMetadata, originalSchema } from '../../../lib/original-seo';
+export const metadata = originalMetadata(0, 'en');
+export default function Page() { return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(originalSchema(0, 'en')).replace(/</g, '\\u003c') }} /><AuctionSearchEntry language="en" initialArtwork={0} /></>; }

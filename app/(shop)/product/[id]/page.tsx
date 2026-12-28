@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
+import useTouchImageZoom from '../../../hooks/useTouchImageZoom';
 import Link from 'next/link';
 import Navigation from '../../../components/Navigation';
 import { accessoryProducts, AccessoryProduct } from '../../../data/accessories';
@@ -44,6 +45,7 @@ export default function ProductDetail() {
   const [isZoomed, setIsZoomed] = useState(false);
   const { language } = useLanguage();
   const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
+  const touchZoom = useTouchImageZoom(product?.id === 'velour-fur-scarf', isZoomed, setIsZoomed, setZoomPosition);
   const [allProductImages, setAllProductImages] = useState<string[]>([]);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [artbookMediaIndex, setArtbookMediaIndex] = useState(0);
@@ -208,6 +210,7 @@ export default function ProductDetail() {
               {/* Main Product Image / Artbook Editorial Film */}
               <div 
                 className={`${product?.id === 'artbook-main' ? 'aspect-video max-w-2xl rounded-md' : 'aspect-square max-w-md rounded-md'} group relative overflow-hidden bg-transparent w-full mx-auto`}
+                {...touchZoom}
                 onMouseMove={(e) => {
                   if (!isZoomed) return;
                   const bounds = e.currentTarget.getBoundingClientRect();
@@ -215,8 +218,21 @@ export default function ProductDetail() {
                   const y = ((e.clientY - bounds.top) / bounds.height) * 100;
                   setZoomPosition({ x, y });
                 }}
-                onMouseEnter={() => setIsZoomed(true)}
-                onMouseLeave={() => setIsZoomed(false)}
+                onMouseEnter={(event) => {
+                  if (product?.id === 'velour-fur-scarf' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+                  if (product?.id === 'velour-fur-scarf') {
+                    const bounds = event.currentTarget.getBoundingClientRect();
+                    setZoomPosition({
+                      x: Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100)),
+                      y: Math.max(0, Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100)),
+                    });
+                  }
+                  setIsZoomed(true);
+                }}
+                onMouseLeave={() => {
+                  if (product?.id === 'velour-fur-scarf' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+                  setIsZoomed(false);
+                }}
               >
                 {product?.id === 'artbook-main' ? (
                   <div
@@ -297,6 +313,10 @@ export default function ProductDetail() {
                     className="relative w-full h-full overflow-hidden rounded-md"
                     style={{ backgroundColor: selectedImage === product.image ? '#000' : '#f9f9f9' }}
                   >
+                    <picture>
+                      {!isZoomed && product.responsiveImages?.[selectedImage] && (
+                        <source srcSet={product.responsiveImages[selectedImage].srcSet} sizes="(max-width: 768px) 100vw, 50vw" />
+                      )}
                     <Image 
                       src={selectedImage}
                       alt={product?.name || 'Product image'}
@@ -304,6 +324,10 @@ export default function ProductDetail() {
                       style={{
                         objectFit: product?.id === 'artbook-main' ? 'contain' : 'cover',
                         objectPosition: (() => {
+                          // Pan the complete scarf image, including the area outside the square viewport.
+                          if (product?.id === 'velour-fur-scarf' && product.responsiveImages?.[selectedImage]) {
+                            return isZoomed ? `${zoomPosition.x}% ${zoomPosition.y}%` : 'center top';
+                          }
                           // Custom positioning for sanch-suede product images to show model faces
                           if (product?.id === 'sanch-suede') {
                             // For specific images where we need to show the model's face/head
@@ -328,10 +352,12 @@ export default function ProductDetail() {
                         transform: product?.id !== 'artbook-main' && isZoomed ? 'scale(2)' : 'scale(1)',
                         transition: product?.id !== 'artbook-main' && isZoomed ? 'transform 0.2s ease-out' : 'transform 0.5s ease',
                       }}
-                      priority
+                      priority={!product.responsiveImages?.[selectedImage]}
+                      loading="eager"
                       className="transition-all duration-700"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
+                    </picture>
                   </div>
                 ) : (
                   // Placeholder for missing image
@@ -342,8 +368,11 @@ export default function ProductDetail() {
                 
                 {/* Subtle instruction for zoom */}
                 {product?.id !== 'artbook-main' && (
-                  <div className={`absolute bottom-4 right-4 px-3 py-1.5 bg-black/40 backdrop-blur-sm rounded-full text-[10px] uppercase tracking-wider transition-opacity duration-500 ${isZoomed ? 'opacity-0' : 'opacity-70'}`}>
-                    {language === 'fr' ? 'Survoler pour zoomer' : 'Hover to zoom'}
+                  <div className={`pointer-events-none absolute bottom-4 right-4 px-3 py-1.5 bg-black/40 backdrop-blur-sm rounded-full text-[10px] uppercase tracking-wider transition-opacity duration-500 ${isZoomed ? product?.id === 'velour-fur-scarf' ? 'opacity-0 [@media(hover:none)]:opacity-70' : 'opacity-0' : 'opacity-70'}`}>
+                    {product?.id === 'velour-fur-scarf' ? (<>
+                      <span className="[@media(hover:none)]:hidden">{language === 'fr' ? 'Survoler pour zoomer' : 'Hover to zoom'}</span>
+                      <span className="hidden [@media(hover:none)]:inline">{isZoomed ? (language === 'fr' ? 'Glisser pour explorer · Toucher pour fermer' : 'Drag to explore · Tap to close') : (language === 'fr' ? 'Toucher pour zoomer' : 'Tap to zoom')}</span>
+                    </>) : (language === 'fr' ? 'Survoler pour zoomer' : 'Hover to zoom')}
                   </div>
                 )}
               </div>
@@ -382,7 +411,7 @@ export default function ProductDetail() {
               {/* Thumbnail Gallery */}
               {product?.id !== 'artbook-main' && allProductImages.length > 1 && (
                 <motion.div 
-                  className="flex justify-center gap-6 mt-4"
+                  className={`flex justify-center ${product?.id === 'velour-fur-scarf' ? 'flex-wrap gap-3 sm:gap-6' : 'gap-6'} mt-4`}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
@@ -391,17 +420,21 @@ export default function ProductDetail() {
                     <button 
                       key={index}
                       className={`w-12 h-12 relative overflow-hidden rounded-md transition-all duration-300 ${selectedImage === imageSrc ? 'opacity-100 border-b border-white' : 'opacity-50 hover:opacity-90 border-b border-transparent'}`}
-                      onClick={() => setSelectedImage(imageSrc)}
+                      onClick={() => {
+                        setSelectedImage(imageSrc);
+                        if (product?.id === 'velour-fur-scarf') setIsZoomed(false);
+                      }}
                       aria-label={`${language === 'fr' ? 'Voir l’image' : 'View image'} ${index + 1}`}
                     >
                       <Image 
-                        src={imageSrc}
+                        src={product.responsiveImages?.[imageSrc]?.thumbnail ?? imageSrc}
                         alt={`${productName} - View ${index + 1}`}
                         fill
                         sizes="80px"
                         style={{ 
                           objectFit: 'cover', 
                           objectPosition: (() => {
+                            if (product?.id === 'velour-fur-scarf' && product.responsiveImages?.[imageSrc]) return 'center top';
                             // Special positioning for thumbnail images that need to show the model's face
                             if (product?.id === 'sanch-suede') {
                               const imageName = imageSrc.split('/').pop();

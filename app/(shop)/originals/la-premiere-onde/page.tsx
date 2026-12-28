@@ -1,3 +1,4 @@
 import AuctionSearchEntry from '../../../components/AuctionSearchEntry';
-export const metadata = { title: 'La première onde — Original artwork', alternates: { canonical: 'https://studiosanch.com/originals/la-premiere-onde/' } };
-export default function Page() { return <AuctionSearchEntry language="en" initialArtwork={4} />; }
+import { originalMetadata, originalSchema } from '../../../lib/original-seo';
+export const metadata = originalMetadata(4, 'en');
+export default function Page() { return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(originalSchema(4, 'en')).replace(/</g, '\\u003c') }} /><AuctionSearchEntry language="en" initialArtwork={4} /></>; }

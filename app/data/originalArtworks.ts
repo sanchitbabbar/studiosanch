@@ -5,6 +5,8 @@ const murmure = designs.find(item => item.title === 'Murmure des Pétales')!;
 
 const premiere = designs.find(item => item.title === 'La première onde')!;
 
+const arrive = designs.find(item => item.id === 'la-ou-lon-arrive')!;
+
 export const originalArtworks = [
   ...['Celle qui se connaît', 'Deepa'].map(title => {
     const artwork = designs.find(item => item.title === title)!;
@@ -28,5 +30,12 @@ export const originalArtworks = [
     image: '/images/auctions/la-premiere-onde-original.webp',
     minimumProposal: 1600000,
     dimensions: '28 × 21.5 cm',
+  },
+  {
+    title: arrive.title, year: arrive.year,
+    descriptionEn: arrive.descriptionEn, descriptionFr: arrive.descriptionFr,
+    image: '/images/art-prints/la-ou-lon-arrive-display.webp',
+    minimumProposal: 1600000, dimensions: '42 × 59.4 cm',
+    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
 ];

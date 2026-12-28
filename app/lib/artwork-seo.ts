@@ -18,11 +18,35 @@ export function artworkSchema(id: string, language: 'en' | 'fr') {
   const work = designs.find((item) => item.id === id)!;
   const workTitle = work.title;
   const url = artworkPaths(id)[language];
-  return { '@context': 'https://schema.org', '@type': 'VisualArtwork', '@id': `${url}#artwork`, url,
+  const artwork = { '@context': 'https://schema.org', '@type': 'VisualArtwork', '@id': `${url}#artwork`, url,
     name: workTitle, description: language === 'fr' ? work.descriptionFr : work.descriptionEn,
     ...(work.techniqueEn ? { artMedium: language === 'fr' ? work.technique : work.techniqueEn } : {}),
     image: new URL(work.image, artworkOrigin).href, dateCreated: work.year, inLanguage: language,
     creator: { '@type': 'Person', '@id': 'https://sanchitbabbar.com/#person', name: 'Sanchit Babbar', url: 'https://sanchitbabbar.com/' },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  };
+  return { '@context': 'https://schema.org', '@graph': [artwork, artworkProductSchema(id, language)] };
+}
+
+// Prices and availability come from the same catalogue used by the visible size selector.
+export function printOfferSummary(work: typeof designs[number]) {
+  const available = work.sizes.filter(size => size.availability !== 'sold-out');
+  const sizes = available.length ? available : work.sizes;
+  const multipliers = work.qualities.length ? work.qualities.map(quality => quality.priceMultiplier) : [1];
+  const prices = sizes.flatMap(size => multipliers.map(multiplier => size.price * multiplier)).filter(Number.isFinite);
+  return { lowPrice: Math.min(...prices).toFixed(2), highPrice: Math.max(...prices).toFixed(2), offerCount: prices.length,
+    availability: work.availablePieces === 0 || !available.length ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock' };
+}
+export function artworkProductSchema(id: string, language: 'en' | 'fr') {
+  const work = designs.find(item => item.id === id)!;
+  const url = artworkPaths(id)[language];
+  return { '@type': 'Product', '@id': `${url}#print`, name: work.title,
+    description: language === 'fr' ? work.descriptionFr : work.descriptionEn, url, sku: `print-${id}`, category: 'Signed limited-edition fine art prints',
+    image: new URL(work.displayImage || work.image, artworkOrigin).href,
+    brand: { '@type': 'Brand', name: 'Sanchit Babbar' },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    offers: { '@type': 'AggregateOffer', url, priceCurrency: 'EUR', ...printOfferSummary(work),
+      seller: { '@type': 'Organization', '@id': 'https://studiosanch.com/#organization', name: 'Studio Sanch', url: 'https://studiosanch.com/' } },
+    additionalProperty: [{ '@type': 'PropertyValue', name: 'Available sizes', value: work.sizes.filter(size => size.availability !== 'sold-out').map(size => size.dimensions).join(' · ') }],
   };
 }

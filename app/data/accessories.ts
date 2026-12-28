@@ -11,6 +11,7 @@ export interface AccessoryProduct {
   price: string;
   image: string;
   additionalImages?: string[];
+  responsiveImages?: Record<string, { srcSet: string; thumbnail: string }>;
   comingSoon: boolean;
   categoryId: string;
   stockStatus?: 'in-stock' | 'out-of-stock' | 'pre-order' | 'limited';
@@ -33,10 +34,29 @@ export const accessoryProducts: AccessoryProduct[] = [
   "price": "€875",
   "image": "/images/boutique/conscious-fur-scarf/01-folded-logo-v2.webp",
   "additionalImages": [
-    "/images/boutique/conscious-fur-scarf/02-detail-logo-v2.webp",
-    "/images/boutique/conscious-fur-scarf/03-u-fold-logo-v2.webp",
-    "/images/boutique/conscious-fur-scarf/04-reverse-no-logo-v2.webp"
+    "/images/boutique/conscious-fur-scarf/05-evening-full-length.webp",
+    "/images/boutique/conscious-fur-scarf/09-staircase-editorial.webp",
+    "/images/boutique/conscious-fur-scarf/04-evening-portrait-alternate.webp",
+    "/images/boutique/conscious-fur-scarf/06-balcony.webp",
+    "/images/boutique/conscious-fur-scarf/07-window-portrait.webp",
+    "/images/boutique/conscious-fur-scarf/02-detail-logo-v2.webp"
   ],
+  "responsiveImages": {
+    "/images/boutique/conscious-fur-scarf/09-staircase-editorial.webp": {"srcSet": "/images/boutique/conscious-fur-scarf/09-staircase-editorial-960.webp 960w, /images/boutique/conscious-fur-scarf/09-staircase-editorial-1600.webp 1600w, /images/boutique/conscious-fur-scarf/09-staircase-editorial.webp 2169w", "thumbnail": "/images/boutique/conscious-fur-scarf/09-staircase-editorial-160.webp"},
+    "/images/boutique/conscious-fur-scarf/07-window-portrait.webp": {"srcSet": "/images/boutique/conscious-fur-scarf/07-window-portrait-960.webp 960w, /images/boutique/conscious-fur-scarf/07-window-portrait-1600.webp 1600w, /images/boutique/conscious-fur-scarf/07-window-portrait.webp 4800w", "thumbnail": "/images/boutique/conscious-fur-scarf/07-window-portrait-160.webp"},
+  "/images/boutique/conscious-fur-scarf/04-evening-portrait-alternate.webp": {
+    "srcSet": "/images/boutique/conscious-fur-scarf/04-evening-portrait-alternate-960.webp 960w, /images/boutique/conscious-fur-scarf/04-evening-portrait-alternate-1600.webp 1600w, /images/boutique/conscious-fur-scarf/04-evening-portrait-alternate.webp 2987w",
+    "thumbnail": "/images/boutique/conscious-fur-scarf/04-evening-portrait-alternate-160.webp"
+  },
+  "/images/boutique/conscious-fur-scarf/05-evening-full-length.webp": {
+    "srcSet": "/images/boutique/conscious-fur-scarf/05-evening-full-length-960.webp 960w, /images/boutique/conscious-fur-scarf/05-evening-full-length-1600.webp 1600w, /images/boutique/conscious-fur-scarf/05-evening-full-length.webp 2160w",
+    "thumbnail": "/images/boutique/conscious-fur-scarf/05-evening-full-length-160.webp"
+  },
+  "/images/boutique/conscious-fur-scarf/06-balcony.webp": {
+    "srcSet": "/images/boutique/conscious-fur-scarf/06-balcony-960.webp 960w, /images/boutique/conscious-fur-scarf/06-balcony-1600.webp 1600w, /images/boutique/conscious-fur-scarf/06-balcony.webp 2160w",
+    "thumbnail": "/images/boutique/conscious-fur-scarf/06-balcony-160.webp"
+  }
+},
   "comingSoon": false,
   "categoryId": "accessories",
   "features": [

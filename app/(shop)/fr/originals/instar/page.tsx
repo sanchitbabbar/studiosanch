@@ -1,3 +1,4 @@
 import AuctionSearchEntry from '../../../../components/AuctionSearchEntry';
-export const metadata = { title: 'Instar — Œuvre originale', alternates: { canonical: 'https://studiosanch.com/fr/originals/instar/' } };
-export default function Page() { return <AuctionSearchEntry language="fr" initialArtwork={2} />; }
+import { originalMetadata, originalSchema } from '../../../../lib/original-seo';
+export const metadata = originalMetadata(2, 'fr');
+export default function Page() { return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(originalSchema(2, 'fr')).replace(/</g, '\\u003c') }} /><AuctionSearchEntry language="fr" initialArtwork={2} /></>; }

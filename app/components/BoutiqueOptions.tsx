@@ -29,7 +29,7 @@ const boutiqueCategories: BoutiqueCategory[] = [
     id: 'haute-couture',
     title: 'Haute Couture',
     description: 'Discover the Haute Couture creations of Studio Sanch.',
-    image: '/images/about-page.jpg',
+    image: '/images/boutique/haute-couture-thumbnail.webp',
     href: '/haute-couture.html'
   },
   {

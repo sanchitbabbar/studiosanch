@@ -22,6 +22,7 @@ export interface Design {
   image: string;
   thumbnail?: string;
   displayImage?: string;
+  colourBranding?: { width: number; height: number };
   year: string;
   technique: string;
   techniqueEn?: string;
@@ -73,6 +74,23 @@ const printQualities: PrintQuality[] = [
 ];
 
 const catalogueDesigns: Design[] = [
+  {
+    id: 'la-ou-lon-arrive',
+    title: "Là où l'on arrive",
+    descriptionFr: "Le cœur savait où commencer, mais ni elle ni moi ne sentions où l'on arriverait. Le reste est au regard.",
+    descriptionEn: 'The heart knew where to begin, but neither she nor I sensed where we would arrive. The rest belongs to the viewer.',
+    image: '/images/art-prints/la-ou-lon-arrive.webp',
+    displayImage: '/images/art-prints/la-ou-lon-arrive-display.webp',
+    thumbnail: '/images/art-prints/la-ou-lon-arrive-thumbnail.webp',
+    colourBranding: { width: 7442, height: 10524 },
+    year: '2026',
+    technique: 'Mixed media sur papier',
+    techniqueEn: 'Mixed media on paper',
+    basePrice: printSizes[0].price,
+    availablePieces: 5,
+    sizes: printSizes,
+    qualities: printQualities,
+  },
   {
     id: 'celle-qui-voit-la-reine',
     title: 'Celle Qui Voit la Reine',

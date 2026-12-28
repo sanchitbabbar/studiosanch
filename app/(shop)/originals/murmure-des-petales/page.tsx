@@ -1,3 +1,4 @@
 import AuctionSearchEntry from '../../../components/AuctionSearchEntry';
-export const metadata = { title: 'Murmure des Pétales — Original artwork', alternates: { canonical: 'https://studiosanch.com/originals/murmure-des-petales/' } };
-export default function Page() { return <AuctionSearchEntry language="en" initialArtwork={3} />; }
+import { originalMetadata, originalSchema } from '../../../lib/original-seo';
+export const metadata = originalMetadata(3, 'en');
+export default function Page() { return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(originalSchema(3, 'en')).replace(/</g, '\\u003c') }} /><AuctionSearchEntry language="en" initialArtwork={3} /></>; }

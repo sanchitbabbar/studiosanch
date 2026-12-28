@@ -1,6 +1,7 @@
 'use client';
 
 import ArtworksBoutiquePanel from './ArtworksBoutiquePanel';
+import ColourArtworkImage from './ColourArtworkImage';
 
 import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -34,7 +35,11 @@ function ArtworkViews({ design, language }: { design: Design; language: string }
       >
         <div className="relative h-full w-full shrink-0">
           <Image src={design.thumbnail ?? design.image} alt="" aria-hidden="true" fill sizes="(max-width: 768px) 95vw, 50vw" className="object-contain" />
-          <Image src={design.displayImage ?? design.image} alt={artworkTitle(design, language)} fill sizes="(max-width: 768px) 95vw, 50vw" className="object-contain" style={{ opacity: imageReady ? 1 : 0 }} onLoad={() => setImageReady(true)} onError={event => { event.currentTarget.src = design.image; setImageReady(true); }} priority />
+          {design.colourBranding ? (
+            <ColourArtworkImage src={design.displayImage ?? design.image} alt={artworkTitle(design, language)} dimensions={design.colourBranding} className="absolute inset-0 h-full w-full" style={{ opacity: imageReady ? 1 : 0 }} onLoad={() => setImageReady(true)} fallbackSrc={design.image} />
+          ) : (
+            <Image src={design.displayImage ?? design.image} alt={artworkTitle(design, language)} fill sizes="(max-width: 768px) 95vw, 50vw" className="object-contain" style={{ opacity: imageReady ? 1 : 0 }} onLoad={() => setImageReady(true)} onError={event => { event.currentTarget.src = design.image; setImageReady(true); }} priority />
+          )}
         </div>
         <div
           className="relative flex h-full w-full shrink-0 items-center justify-center p-10 md:p-16"
@@ -43,7 +48,16 @@ function ArtworkViews({ design, language }: { design: Design; language: string }
           }}
         >
 
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {design.colourBranding ? (
+            <ColourArtworkImage
+              src={design.displayImage ?? design.image}
+              alt={`${artworkTitle(design, language)} — ${fr ? 'vue encadrée' : 'framed view'}`}
+              dimensions={design.colourBranding}
+              className="relative block border-[4px] md:border-[8px] border-solid border-[#171717]"
+              style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%', boxSizing: 'border-box', boxShadow: '-18px 24px 28px rgba(0,0,0,.28), -5px 8px 12px rgba(0,0,0,.12), 0 0 0 1px #303030' }}
+            />
+          ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img
             src={design.displayImage ?? design.image}
             alt={`${artworkTitle(design, language)} — ${fr ? 'vue encadrée' : 'framed view'}`}
@@ -58,6 +72,7 @@ function ArtworkViews({ design, language }: { design: Design; language: string }
               boxShadow: '-18px 24px 28px rgba(0,0,0,.28), -5px 8px 12px rgba(0,0,0,.12), 0 0 0 1px #303030',
             }}
           />
+          )}
         </div>
       </motion.div>
       </div>
@@ -298,6 +313,9 @@ export default function DesignGallery({ isOpen, onClose, initialDesignId, initia
                     >
                       <div className="relative aspect-[3/4] overflow-hidden border border-white/5 mb-4 shadow-md shadow-black/40 hover:shadow-lg hover:shadow-black/30 transition-shadow duration-300">
                         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 opacity-0 group-hover:opacity-100 transition-all duration-500 z-10" />
+                        {design.colourBranding ? (
+                          <ColourArtworkImage src={design.thumbnail ?? design.image} alt={artworkTitle(design, language)} dimensions={design.colourBranding} className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105" />
+                        ) : (
                         <Image
                           src={design.thumbnail ?? design.image}
                           alt={artworkTitle(design, language)}
@@ -308,6 +326,7 @@ export default function DesignGallery({ isOpen, onClose, initialDesignId, initia
                           className={`${['lecho-de-sanch', 'evanescence', 'elle-sait', 'celle-qui-voit-la-reine'].includes(design.id) ? 'object-contain bg-black' : 'object-cover'} transition-all duration-700 ${design.id === 'le-sillage-epure' ? 'scale-[1.08] group-hover:scale-[1.13]' : ['lecho-de-sanch', 'evanescence', 'elle-sait', 'celle-qui-voit-la-reine'].includes(design.id) ? '' : 'group-hover:scale-105'} ${design.id === '1' ? 'scale-[1.07]' : ''} ${design.id === 'lencre-et-sa-trace' ? 'origin-bottom-right object-bottom' : ''}`}
                           style={['celle-qui-est', 'le-songe-oublie', 'locean-de-sanch'].includes(design.id) ? {objectPosition: 'bottom', transformOrigin: 'bottom right'} : design.id === '1' ? {objectPosition: 'center'} : {}}
                         />
+                        )}
                         <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
                           <span className="text-white/80 text-sm tracking-wider">{language === 'en' ? 'Details' : 'Détails'}</span>
                         </div>

@@ -6,9 +6,10 @@ import CookieConsent from './components/site/CookieConsent';
 // group, so neither design system can bleed into the other.
 export const metadata: Metadata = {
   metadataBase: new URL('https://studiosanch.com'),
+  alternates: { types: { 'application/rss+xml': 'https://studiosanch.com/feeds/products.xml' } },
   title: 'Studio Sanch',
   description:
-    "Sanchit Babbar's creative studio, based in Paris, specializing in high fashion and digital films.",
+    "Studio Sanch, Paris: signed fine art editions, original artworks, designer accessories, haute couture and films by Sanchit Babbar.",
   robots: {
     index: true,
     follow: true,
@@ -40,6 +41,8 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Organization',
+              '@id': 'https://studiosanch.com/#organization',
+              brand: { '@type': 'Brand', '@id': 'https://studiosanch.com/#brand', name: 'SANCH' },
               name: 'Studio Sanch',
               url: 'https://studiosanch.com',
               logo: 'https://studiosanch.com/icons/sanch-favicon-192.png',
