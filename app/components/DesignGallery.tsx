@@ -323,7 +323,7 @@ export default function DesignGallery({ isOpen, onClose, initialDesignId, initia
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           priority={index < 3} // Prioritize first 3 designs
                           loading={index < 3 ? 'eager' : 'lazy'} // Lazy load designs below the fold
-                          className={`${['lecho-de-sanch', 'evanescence', 'elle-sait', 'celle-qui-voit-la-reine'].includes(design.id) ? 'object-contain bg-black' : 'object-cover'} transition-all duration-700 ${design.id === 'le-sillage-epure' ? 'scale-[1.08] group-hover:scale-[1.13]' : ['lecho-de-sanch', 'evanescence', 'elle-sait', 'celle-qui-voit-la-reine'].includes(design.id) ? '' : 'group-hover:scale-105'} ${design.id === '1' ? 'scale-[1.07]' : ''} ${design.id === 'lencre-et-sa-trace' ? 'origin-bottom-right object-bottom' : ''}`}
+                          className={`${['une-ode-silencieuse', 'lecho-de-sanch', 'evanescence', 'elle-sait', 'celle-qui-voit-la-reine'].includes(design.id) ? 'object-contain bg-black' : 'object-cover'} transition-all duration-700 ${design.id === 'le-sillage-epure' ? 'scale-[1.08] group-hover:scale-[1.13]' : ['une-ode-silencieuse', 'lecho-de-sanch', 'evanescence', 'elle-sait', 'celle-qui-voit-la-reine'].includes(design.id) ? '' : 'group-hover:scale-105'} ${design.id === '1' ? 'scale-[1.07]' : ''} ${design.id === 'lencre-et-sa-trace' ? 'origin-bottom-right object-bottom' : ''}`}
                           style={['celle-qui-est', 'le-songe-oublie', 'locean-de-sanch'].includes(design.id) ? {objectPosition: 'bottom', transformOrigin: 'bottom right'} : design.id === '1' ? {objectPosition: 'center'} : {}}
                         />
                         )}
