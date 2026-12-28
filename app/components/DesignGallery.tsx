@@ -34,7 +34,9 @@ function ArtworkViews({ design, language }: { design: Design; language: string }
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="relative h-full w-full shrink-0">
+          {design.id !== 'une-ode-silencieuse' && (
           <Image src={design.unframedImage ?? design.thumbnail ?? design.image} alt="" aria-hidden="true" fill sizes="(max-width: 768px) 95vw, 50vw" className="object-contain" />
+          )}
           {design.colourBranding ? (
             <ColourArtworkImage src={design.displayImage ?? design.image} alt={artworkTitle(design, language)} dimensions={design.colourBranding} className="absolute inset-0 h-full w-full" style={{ opacity: imageReady ? 1 : 0 }} onLoad={() => setImageReady(true)} fallbackSrc={design.image} />
           ) : (

@@ -77,13 +77,13 @@ const printQualities: PrintQuality[] = [
 const catalogueDesigns: Design[] = [
   {
     id: "une-ode-silencieuse",
-    unframedImage: "/images/art-prints/une-ode-silencieuse-unframed.webp",
+    unframedImage: "/images/art-prints/une-ode-silencieuse-unframed-centered.webp",
     title: "Une ode silencieuse",
     descriptionFr: "L’encre a coulé comme une ode silencieuse à la féminité que je vois si souvent retenue d’occuper pleinement sa juste place — y compris ce qui donne la vie — et à toutes celles qui ont mis de côté leurs propres désirs, leurs rêves et leur sensualité afin que l’ombre d’autrui ne soit jamais dérangée. Un murmure presque naïf : depuis quand la lumière doit se replier sur elle-même, ou un rêve demander la permission de fleurir. Je confie cette œuvre au regard des vies qu’elle croisera, en espérant qu’elle enhardisse la lumière féminine en leur cœur, ainsi que le monde à venir, à rayonner avec courage et grâce sans plier face à ce qui tente de les éteindre.",
-    descriptionEn: "Ink drawn as a quiet ode to the femininity I so often see held back from fully occupying its rightful space—including what gives us life—and to all who set aside their own desire, dream, and sensuality so that another’s shadow might never be disturbed. An almost naive murmur: since when must light shrink inward, or a dream ask permission to bloom. I entrust this work to the gaze of the lives it meets, hoping it emboldens the feminine light in their heart, and the world ahead, to radiate in courage and grace without bending to what tries to hush them.",
+    descriptionEn: "Ink drawn as a quiet ode to the femininity I so often see held back from fully occupying its space—including what gives us life—and to all who set aside their own desire, dream, and sensuality so that another’s shadow might never be disturbed. An almost naive murmur: since when must light shrink inward, or a dream ask permission to bloom. I entrust this work to the gaze of the lives it meets, hoping it emboldens the feminine light in their heart, and the world ahead, to radiate in courage and grace without bending to what tries to dim them.",
     image: "/images/art-prints/une-ode-silencieuse.webp",
     displayImage: "/images/art-prints/une-ode-silencieuse-display.webp",
-    thumbnail: "/images/art-prints/une-ode-silencieuse-thumbnail.webp",
+    thumbnail: "/images/art-prints/une-ode-silencieuse-gallery.webp",
     year: "2025",
     technique: "Tirage d’art · Dessin à la main",
     techniqueEn: "Tirage d’art · Dessin à la main",
