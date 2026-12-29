@@ -251,7 +251,7 @@
   opacity: 0;
   will-change: transform, opacity;
   transform-origin: center center;
-  animation: museumOrbit 18s cubic-bezier(.45,.05,.2,1) infinite;
+  animation: museumOrbit 24s cubic-bezier(.45,.05,.2,1) infinite;
 }
 .boutiqueArtwork::after {
   content: '';
@@ -265,6 +265,7 @@
 .boutiqueArtworkPrimary { width: 92%; left: 0; top: 2%; animation-delay: 0s; }
 .boutiqueArtworkSecondary { width: min(80%, 50vh); left: 8%; top: 0; animation-delay: -6s; }
 .boutiqueArtworkTertiary { width: min(80%, 50vh); right: 8%; top: 0; animation-delay: -12s; }
+.boutiqueArtworkQuaternary { width: min(80%, 50vh); right: 8%; top: 0; animation-delay: -18s; }
 @keyframes museumOrbit {
   0% { z-index: 3; opacity: 1; transform: translate3d(0, 0, 90px) scale(1) rotate(0deg); }
   22% { z-index: 3; opacity: 1; transform: translate3d(1.5%, -1%, 90px) scale(1.025) rotate(.25deg); }
@@ -345,6 +346,7 @@
   .boutiqueArtworkPrimary { width: 84%; left: 8%; top: 0; }
   .boutiqueArtworkSecondary { width: min(84%, 50svh); left: 8%; top: 0; }
   .boutiqueArtworkTertiary { width: min(88%, 50svh); right: 6%; top: 0; }
+  .boutiqueArtworkQuaternary { width: min(88%, 50svh); right: 6%; top: 0; }
   .boutiqueCopy { position: relative; top: auto; min-height: 75svh; padding: 12vh 8vw; background: #fff; z-index: 5; }
   .boutiqueCopy h2 { font-size: clamp(48px, 13vw, 82px); }
   .finale { min-height: 90svh; padding-inline: 8vw; }

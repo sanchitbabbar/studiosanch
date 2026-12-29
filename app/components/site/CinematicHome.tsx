@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import styles from './CinematicHome.module.css';
 import BoutiqueSlider from './BoutiqueSlider';
+import ColourArtworkImage from '../ColourArtworkImage';
 
 const MotionLink = motion.create(Link);
 
@@ -360,6 +361,16 @@ export default function CinematicHome() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/art-prints/celle-qui-se-connait-final.webp" alt="Celle qui se connaît artwork" />
+          </motion.figure>
+          <motion.figure
+            className={`${styles.boutiqueArtwork} ${styles.boutiqueArtworkQuaternary}`}
+          >
+            <ColourArtworkImage
+              src="/images/art-prints/la-ou-lon-arrive-display.webp"
+              alt="Là où l’on arrive"
+              dimensions={{ width: 7442, height: 10524 }}
+              style={{ display: 'block', width: '100%', height: 'auto' }}
+            />
           </motion.figure>
         </motion.div>
         <motion.div className={styles.boutiqueCopy} style={{ opacity: boutiqueCopyOpacity, y: boutiqueCopyY }}>
