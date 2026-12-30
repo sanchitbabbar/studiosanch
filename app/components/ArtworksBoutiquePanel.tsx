@@ -135,8 +135,10 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
                       });
                     }}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/images/auctions/${originalArtworkSlugs[index]}-preview.webp`} alt="" width={420} height={420} loading="lazy" decoding="async" />
+                    <span className={styles.originalFrame}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/images/auctions/${originalArtworkSlugs[index]}-preview.webp`} alt="" width={420} height={420} loading="lazy" decoding="async" />
+                    </span>
                     <span>{artwork.title}</span>
                   </a>
                 ))}

@@ -197,9 +197,10 @@
 .relatedOriginals{grid-column:1/-1;min-width:0;margin-top:12px;padding-top:32px;border-top:1px solid #ffffff14}
 .originalsRail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(112px,1fr);gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;padding:4px 2px 14px}
 .originalPreview{display:flex;flex-direction:column;gap:14px;min-width:0;color:#aaa;text-decoration:none;scroll-snap-align:start;transition:color .25s}
-.originalPreview img{display:block;width:100%;height:140px;object-fit:contain;opacity:.8;transition:opacity .3s,transform .3s}
-.originalPreview span{font-size:10px;font-weight:300;line-height:1.6;letter-spacing:.025em}
+.originalFrame{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;aspect-ratio:1;padding:8%;overflow:hidden;border:1px solid #ffffff0d;border-radius:15%;background:#ffffff06}
+.originalPreview img{display:block;width:100%;height:100%;object-fit:contain;opacity:.8;transition:opacity .3s,transform .3s}
+.originalPreview > span:last-child{font-size:10px;font-weight:300;line-height:1.6;letter-spacing:.025em}
 .originalPreview:hover{color:#eee}.originalPreview:hover img{opacity:1;transform:translateY(-3px)}
 .originalPreview:focus-visible{outline:1px solid #888;outline-offset:1px;color:#eee}.originalPreview:focus-visible img{opacity:1}
-@media(max-width:700px){.relatedOriginals{margin-top:8px;padding-top:28px}.originalsRail{grid-auto-columns:38%;gap:20px}.originalPreview img{height:150px}}
+@media(max-width:700px){.relatedOriginals{margin-top:8px;padding-top:28px}.originalsRail{grid-auto-columns:38%;gap:20px}}
 @media(prefers-reduced-motion:reduce){.originalPreview,.originalPreview img{transition:none}.originalPreview:hover img{transform:none}}
