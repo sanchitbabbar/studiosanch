@@ -8,6 +8,8 @@ import AcquisitionInvitations from './AcquisitionInvitations';
 import FramingPreview from './FramingPreview';
 import styles from './ArtworksBoutiquePanel.module.css';
 
+const originalArtworkSlugs = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive', 'au-fil-de-ses-moi'];
+
 
 
 interface Props {
@@ -38,7 +40,7 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
   useEffect(() => {
     if (!origin.current) return;
     if (showAuctionDetail) {
-      const slug = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive', 'au-fil-de-ses-moi'][selectedArtwork];
+      const slug = originalArtworkSlugs[selectedArtwork];
       history.replaceState(history.state, '', `${french ? '/fr' : ''}/originals/${slug}/`);
       document.title = `${auctionArtwork.title} — ${french ? 'Œuvre originale' : 'Original artwork'}`;
     } else {
@@ -106,7 +108,7 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
             </figure>
             <div className={styles.auctionDetails}>
               <p className={styles.auctionLabel}>{french ? 'Acquisition · Œuvre originale' : 'Acquisition · Original artwork'}</p>
-              <ArtworkHeading className={styles.auctionTitle}>{auctionArtwork.title}</ArtworkHeading>
+              <ArtworkHeading tabIndex={-1} className={styles.auctionTitle}>{auctionArtwork.title}</ArtworkHeading>
               <p className={styles.auctionYear}>{auctionArtwork.year}</p>
               <p className={styles.medium}>{french ? ('technique' in auctionArtwork ? auctionArtwork.technique : 'Encre sur papier') : ('techniqueEn' in auctionArtwork ? auctionArtwork.techniqueEn : 'Ink on paper')}{'dimensions' in auctionArtwork ? ` · ${auctionArtwork.dimensions}` : ''}<span className={styles.provenance}>{french ? 'Créée à la main à Montmartre, Paris.' : 'Created by hand in Montmartre, Paris.'}</span></p>
               <p className={styles.proposal}>{french ? 'Proposition — à partir de ' : 'Proposal — from '}{auctionArtwork.minimumProposal.toLocaleString(french ? 'fr-FR' : 'en-GB')} EUR</p>
@@ -115,6 +117,31 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
                 {french ? 'Exprimer mon intérêt' : 'Express interest'}
               </button>
             </div>
+            <nav className={styles.relatedOriginals} aria-label={french ? 'Autres œuvres originales' : 'Other original artworks'}>
+              <div className={styles.originalsRail}>
+                {acquisitionArtworks.map((artwork, index) => index === selectedArtwork ? null : (
+                  <a
+                    key={artwork.title}
+                    className={styles.originalPreview}
+                    href={`${french ? '/fr' : ''}/originals/${originalArtworkSlugs[index]}/`}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      const overlay = event.currentTarget.closest(`.${styles.overlay}`);
+                      setSelectedArtwork(index);
+                      requestAnimationFrame(() => {
+                        overlay?.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                        overlay?.querySelector<HTMLElement>(`.${styles.auctionTitle}`)?.focus({ preventScroll: true });
+                      });
+                    }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/images/auctions/${originalArtworkSlugs[index]}-preview.webp`} alt="" width={420} height={420} loading="lazy" decoding="async" />
+                    <span>{artwork.title}</span>
+                  </a>
+                ))}
+              </div>
+            </nav>
           </div>
         ) : (
           <div className={styles.choices}>
