@@ -7,6 +7,8 @@ const premiere = designs.find(item => item.title === 'La première onde')!;
 
 const arrive = designs.find(item => item.id === 'la-ou-lon-arrive')!;
 
+const auFil = designs.find(item => item.id === 'au-fil-de-ses-moi')!;
+
 export const originalArtworks = [
   ...['Celle qui se connaît', 'Deepa'].map(title => {
     const artwork = designs.find(item => item.title === title)!;
@@ -36,6 +38,13 @@ export const originalArtworks = [
     descriptionEn: arrive.descriptionEn, descriptionFr: arrive.descriptionFr,
     image: '/images/art-prints/la-ou-lon-arrive-display.webp',
     minimumProposal: 1600000, dimensions: '42 × 59.4 cm',
+    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
+  },
+  {
+    title: auFil.title, year: auFil.year,
+    descriptionEn: auFil.descriptionEn, descriptionFr: auFil.descriptionFr,
+    image: '/images/art-prints/au-fil-de-ses-moi-display.webp',
+    minimumProposal: 80000, dimensions: '59.4 × 42 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
 ];

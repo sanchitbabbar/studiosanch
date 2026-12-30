@@ -38,7 +38,7 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
   useEffect(() => {
     if (!origin.current) return;
     if (showAuctionDetail) {
-      const slug = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive'][selectedArtwork];
+      const slug = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive', 'au-fil-de-ses-moi'][selectedArtwork];
       history.replaceState(history.state, '', `${french ? '/fr' : ''}/originals/${slug}/`);
       document.title = `${auctionArtwork.title} — ${french ? 'Œuvre originale' : 'Original artwork'}`;
     } else {
