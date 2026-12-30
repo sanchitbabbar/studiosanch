@@ -23,7 +23,7 @@ export interface Design {
   thumbnail?: string;
   displayImage?: string;
   unframedImage?: string;
-  colourBranding?: { width: number; height: number };
+  colourBranding?: { width: number; height: number; background?: boolean };
   year: string;
   technique: string;
   techniqueEn?: string;
@@ -75,6 +75,23 @@ const printQualities: PrintQuality[] = [
 ];
 
 const catalogueDesigns: Design[] = [
+  {
+    id: "au-fil-de-ses-moi",
+    title: "Au fil de ses moi",
+    descriptionFr: "Trois ondes d’un même océan, parmi tant d’autres — ce qu’elle a traversé, ce qu’elle habite, ce qu’elle accueille.\nFaçonnée par le temps et les sens, fière de chaque empreinte.",
+    descriptionEn: "Three waves of the same ocean, among so many others — what she has moved through, what she inhabits, what she welcomes.\nFormed by time and the senses, proud of every imprint.",
+    image: "/images/art-prints/au-fil-de-ses-moi.webp",
+    displayImage: "/images/art-prints/au-fil-de-ses-moi-display.webp",
+    thumbnail: "/images/art-prints/au-fil-de-ses-moi-thumbnail.webp",
+    year: "2026",
+    technique: "Tirage d’art · Mixed media sur papier",
+    techniqueEn: "Fine art print · Mixed media on paper",
+    colourBranding: { width: 10524, height: 7442, background: false },
+    basePrice: printSizes[0].price,
+    availablePieces: 5,
+    sizes: printSizes,
+    qualities: printQualities,
+  },
   {
     id: "une-ode-silencieuse",
     unframedImage: "/images/art-prints/une-ode-silencieuse-unframed-centered.webp",

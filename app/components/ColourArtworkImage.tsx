@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 interface ColourArtworkImageProps {
   src: string;
   alt: string;
-  dimensions: { width: number; height: number };
+  dimensions: { width: number; height: number; background?: boolean };
   className?: string;
   style?: CSSProperties;
   onLoad?: () => void;
@@ -27,7 +27,7 @@ export default function ColourArtworkImage({ src, alt, dimensions, className, st
       <image href={src} width={width} height={height} onLoad={onLoad} onError={event => {
         if (fallbackSrc && event.currentTarget.getAttribute('href') !== fallbackSrc) event.currentTarget.setAttribute('href', fallbackSrc);
       }} />
-      <rect x={x - paddingX} y={y - paddingY} width={logoWidth + 2 * paddingX} height={logoHeight + 2 * paddingY} fill="#000" fillOpacity={0.65} />
+      {dimensions.background !== false && (<rect x={x - paddingX} y={y - paddingY} width={logoWidth + 2 * paddingX} height={logoHeight + 2 * paddingY} fill="#000" fillOpacity={0.65} />)}
       <image href="/icons/sanch-wordmark-white-solid.svg" x={x} y={y} width={logoWidth} height={logoHeight} />
     </svg>
   );
