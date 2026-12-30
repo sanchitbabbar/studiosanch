@@ -9,6 +9,8 @@ const arrive = designs.find(item => item.id === 'la-ou-lon-arrive')!;
 
 const auFil = designs.find(item => item.id === 'au-fil-de-ses-moi')!;
 
+const rose = designs.find(item => item.id === 'lombre-de-la-rose')!;
+
 export const originalArtworks = [
   ...['Celle qui se connaît', 'Deepa'].map(title => {
     const artwork = designs.find(item => item.title === title)!;
@@ -45,6 +47,13 @@ export const originalArtworks = [
     descriptionEn: auFil.descriptionEn, descriptionFr: auFil.descriptionFr,
     image: '/images/art-prints/au-fil-de-ses-moi-display.webp',
     minimumProposal: 80000, dimensions: '59.4 × 42 cm',
+    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
+  },
+  {
+    title: rose.title, year: rose.year,
+    descriptionEn: rose.descriptionEn, descriptionFr: rose.descriptionFr,
+    image: '/images/art-prints/lombre-de-la-rose.webp',
+    minimumProposal: 20000, dimensions: '28 × 21.5 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
 ];

@@ -8,7 +8,7 @@ import AcquisitionInvitations from './AcquisitionInvitations';
 import FramingPreview from './FramingPreview';
 import styles from './ArtworksBoutiquePanel.module.css';
 
-const originalArtworkSlugs = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive', 'au-fil-de-ses-moi'];
+const originalArtworkSlugs = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive', 'au-fil-de-ses-moi', 'lombre-de-la-rose'];
 
 
 
