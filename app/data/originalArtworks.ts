@@ -11,6 +11,9 @@ const auFil = designs.find(item => item.id === 'au-fil-de-ses-moi')!;
 
 const rose = designs.find(item => item.id === 'lombre-de-la-rose')!;
 
+const deesse = designs.find(item => item.id === 'deesse-suave')!;
+const ocean = designs.find(item => item.id === 'locean-de-sanch')!;
+
 export const originalArtworks = [
   ...['Celle qui se connaît', 'Deepa'].map(title => {
     const artwork = designs.find(item => item.title === title)!;
@@ -54,6 +57,20 @@ export const originalArtworks = [
     descriptionEn: rose.descriptionEn, descriptionFr: rose.descriptionFr,
     image: '/images/art-prints/lombre-de-la-rose.webp',
     minimumProposal: 20000, dimensions: '28 × 21.5 cm',
+    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
+  },
+  {
+    title: deesse.title, year: '2026',
+    descriptionEn: deesse.descriptionEn, descriptionFr: deesse.descriptionFr,
+    image: '/images/art-prints/deesse-suave-display.webp',
+    minimumProposal: 60000, dimensions: '42 × 59.4 cm',
+    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
+  },
+  {
+    title: ocean.title, year: '2026',
+    descriptionEn: ocean.descriptionEn, descriptionFr: ocean.descriptionFr,
+    image: '/images/art-prints/locean-de-sanch-display.webp',
+    minimumProposal: 60000, dimensions: '42 × 59.4 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
 ];
