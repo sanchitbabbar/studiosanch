@@ -12,6 +12,8 @@ const originalArtworkSlugs = ['celle-qui-se-connait', 'deepa', 'instar', 'murmur
 
 
 
+const originalSelectionOrder = acquisitionArtworks.map((artwork, index) => ({ artwork, index })).sort((a, b) => a.artwork.minimumProposal - b.artwork.minimumProposal);
+
 interface Props {
   language: string;
   galleryHref: string;
@@ -99,7 +101,7 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
         ) : showInterest ? (
           <AuctionInterestForm key={auctionArtwork.title} language={language} artworkTitle={auctionArtwork.title} />
         ) : showAuctions && !showAuctionDetail ? (
-          <AcquisitionInvitations titles={acquisitionArtworks.map(artwork => artwork.title)} french={french} onSelect={index => { setSelectedArtwork(index); setShowAuctionDetail(true); }} />
+          <AcquisitionInvitations titles={originalSelectionOrder.map(({ artwork }) => artwork.title)} french={french} onSelect={index => { setSelectedArtwork(originalSelectionOrder[index].index); setShowAuctionDetail(true); }} />
         ) : showAuctions ? (
           <div className={styles.auctionPresentation}>
             <figure className={styles.auctionImage}>
