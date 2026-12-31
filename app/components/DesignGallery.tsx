@@ -56,7 +56,7 @@ function ArtworkViews({ design, language }: { design: Design; language: string }
               alt={`${artworkTitle(design, language)} — ${fr ? 'vue encadrée' : 'framed view'}`}
               dimensions={design.colourBranding}
               className="relative block border-[4px] md:border-[8px] border-solid border-[#171717]"
-              style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%', boxSizing: 'border-box', boxShadow: '-18px 24px 28px rgba(0,0,0,.28), -5px 8px 12px rgba(0,0,0,.12), 0 0 0 1px #303030' }}
+              style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%', boxSizing: 'border-box', backgroundColor: '#171717', boxShadow: '-18px 24px 28px rgba(0,0,0,.28), -5px 8px 12px rgba(0,0,0,.12), 0 0 0 1px #303030' }}
             />
           ) : (
           /* eslint-disable-next-line @next/next/no-img-element */
@@ -71,6 +71,7 @@ function ArtworkViews({ design, language }: { design: Design; language: string }
               maxWidth: '100%',
               maxHeight: '100%',
               boxSizing: 'border-box',
+              backgroundColor: '#171717',
               boxShadow: '-18px 24px 28px rgba(0,0,0,.28), -5px 8px 12px rgba(0,0,0,.12), 0 0 0 1px #303030',
             }}
           />
