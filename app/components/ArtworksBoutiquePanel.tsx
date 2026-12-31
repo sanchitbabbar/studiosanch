@@ -8,7 +8,7 @@ import AcquisitionInvitations from './AcquisitionInvitations';
 import FramingPreview from './FramingPreview';
 import styles from './ArtworksBoutiquePanel.module.css';
 
-const originalArtworkSlugs = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive', 'au-fil-de-ses-moi', 'lombre-de-la-rose', 'deesse-suave', 'au-coeur-de-son-ocean'];
+const originalArtworkSlugs = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive', 'au-fil-de-ses-moi', 'lombre-de-la-rose', 'deesse-suave', 'au-coeur-de-son-ocean', 'le-songe-oublie', 'londe-interieure'];
 
 
 
@@ -112,7 +112,7 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
               <p className={styles.auctionLabel}>{french ? 'Acquisition · Œuvre originale' : 'Acquisition · Original artwork'}</p>
               <ArtworkHeading tabIndex={-1} className={styles.auctionTitle}>{auctionArtwork.title}</ArtworkHeading>
               <p className={styles.auctionYear}>{auctionArtwork.year}</p>
-              <p className={styles.medium}>{french ? ('technique' in auctionArtwork ? auctionArtwork.technique : 'Encre sur papier') : ('techniqueEn' in auctionArtwork ? auctionArtwork.techniqueEn : 'Ink on paper')}{'dimensions' in auctionArtwork ? ` · ${auctionArtwork.dimensions}` : ''}<span className={styles.provenance}>{french ? 'Créée à la main à Montmartre, Paris.' : 'Created by hand in Montmartre, Paris.'}</span></p>
+              <p className={styles.medium}>{french ? ('technique' in auctionArtwork ? auctionArtwork.technique : 'Encre sur papier') : ('techniqueEn' in auctionArtwork ? auctionArtwork.techniqueEn : 'Ink on paper')}{'dimensions' in auctionArtwork ? ` · ${auctionArtwork.dimensions}` : ''}<span className={styles.provenance}>{french ? 'Créée à la main à Montmartre, Paris.' : 'Created by hand in Montmartre, Paris.'}</span><span className={styles.authenticity}>{french ? 'Signée et datée · Certificat d’authenticité' : 'Signed & dated · Certificate of authenticity'}</span></p>
               <p className={styles.proposal}>{french ? 'Proposition — à partir de ' : 'Proposal — from '}{auctionArtwork.minimumProposal.toLocaleString(french ? 'fr-FR' : 'en-GB')} EUR</p>
               <p className={styles.poetry}>{french ? auctionArtwork.descriptionFr : auctionArtwork.descriptionEn}</p>
               <button type="button" className={styles.interestButton} onClick={() => setShowInterest(true)}>
@@ -139,7 +139,7 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
                   >
                     <span className={styles.originalFrame}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`/images/auctions/${originalArtworkSlugs[index]}-preview.webp`} alt="" width={420} height={420} loading="lazy" decoding="async" />
+                      <img src={'previewImage' in artwork ? artwork.previewImage : `/images/auctions/${originalArtworkSlugs[index]}-preview.webp`} alt="" width={420} height={420} loading="lazy" decoding="async" />
                     </span>
                     <span>{artwork.title}</span>
                   </a>

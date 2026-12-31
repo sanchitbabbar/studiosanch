@@ -14,6 +14,9 @@ const rose = designs.find(item => item.id === 'lombre-de-la-rose')!;
 const deesse = designs.find(item => item.id === 'deesse-suave')!;
 const ocean = designs.find(item => item.id === 'locean-de-sanch')!;
 
+const songe = designs.find(item => item.id === 'le-songe-oublie')!;
+const onde = designs.find(item => item.id === '4')!;
+
 export const originalArtworks = [
   ...['Celle qui se connaît', 'Deepa'].map(title => {
     const artwork = designs.find(item => item.title === title)!;
@@ -55,22 +58,41 @@ export const originalArtworks = [
   {
     title: rose.title, year: rose.year,
     descriptionEn: rose.descriptionEn, descriptionFr: rose.descriptionFr,
-    image: '/images/art-prints/lombre-de-la-rose.webp',
+    image: '/images/auctions/lombre-de-la-rose-original-no-logo.webp',
+    previewImage: '/images/auctions/lombre-de-la-rose-preview-no-logo.webp',
     minimumProposal: 20000, dimensions: '28 × 21.5 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
   {
     title: deesse.title, year: '2026',
     descriptionEn: deesse.descriptionEn, descriptionFr: deesse.descriptionFr,
-    image: '/images/art-prints/deesse-suave-display.webp',
+    image: '/images/auctions/deesse-suave-original-no-logo.webp',
+    previewImage: '/images/auctions/deesse-suave-preview-no-logo.webp',
     minimumProposal: 60000, dimensions: '42 × 59.4 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
   {
     title: ocean.title, year: '2026',
     descriptionEn: ocean.descriptionEn, descriptionFr: ocean.descriptionFr,
-    image: '/images/art-prints/locean-de-sanch-display.webp',
+    image: '/images/auctions/au-coeur-de-son-ocean-original-no-logo.webp',
+    previewImage: '/images/auctions/au-coeur-de-son-ocean-preview-no-logo.webp',
     minimumProposal: 60000, dimensions: '42 × 59.4 cm',
+    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
+  },
+  {
+    title: songe.title, year: songe.year,
+    descriptionEn: songe.descriptionEn, descriptionFr: songe.descriptionFr,
+    image: '/images/auctions/le-songe-oublie-original-no-logo.webp',
+    previewImage: '/images/auctions/le-songe-oublie-preview-no-logo.webp',
+    minimumProposal: 40000, dimensions: '28 × 21.5 cm',
+    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
+  },
+  {
+    title: onde.title, year: onde.year,
+    descriptionEn: onde.descriptionEn, descriptionFr: onde.descriptionFr,
+    image: '/images/auctions/londe-interieure-original-no-logo.webp',
+    previewImage: '/images/auctions/londe-interieure-preview-no-logo.webp',
+    minimumProposal: 40000, dimensions: '28 × 21.5 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
 ];
