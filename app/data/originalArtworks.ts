@@ -17,6 +17,8 @@ const ocean = designs.find(item => item.id === 'locean-de-sanch')!;
 const songe = designs.find(item => item.id === 'le-songe-oublie')!;
 const onde = designs.find(item => item.id === '4')!;
 
+const eden = designs.find(item => item.id === 'leden')!;
+
 export const originalArtworks = [
   ...['Celle qui se connaît', 'Deepa'].map(title => {
     const artwork = designs.find(item => item.title === title)!;
@@ -93,6 +95,14 @@ export const originalArtworks = [
     image: '/images/auctions/londe-interieure-original-no-logo.webp',
     previewImage: '/images/auctions/londe-interieure-preview-no-logo.webp',
     minimumProposal: 40000, dimensions: '28 × 21.5 cm',
+    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
+  },
+  {
+    title: eden.title, year: eden.year,
+    descriptionEn: eden.descriptionEn, descriptionFr: eden.descriptionFr,
+    image: '/images/auctions/leden-original-no-logo.webp',
+    previewImage: '/images/auctions/leden-preview-no-logo.webp',
+    minimumProposal: 1200000, dimensions: '28 × 21.5 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
 ];
