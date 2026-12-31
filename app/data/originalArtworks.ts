@@ -102,7 +102,7 @@ export const originalArtworks = [
     descriptionEn: eden.descriptionEn, descriptionFr: eden.descriptionFr,
     image: '/images/auctions/leden-original-no-logo.webp',
     previewImage: '/images/auctions/leden-preview-no-logo.webp',
-    minimumProposal: 1200000, dimensions: '28 × 21.5 cm',
+    minimumProposal: 1600000, dimensions: '28 × 21.5 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
 ];
