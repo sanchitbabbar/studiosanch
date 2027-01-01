@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { designs, type Design, type PrintSize, type PrintQuality } from '../data/artworks';
 import SiteFooter from './site/SiteFooter';
-import { useLanguage } from '../context/LanguageContext';
+import { useEntryLanguage } from '../lib/useEntryLanguage';
 
 interface DesignGalleryProps {
   isOpen: boolean;
@@ -101,13 +101,7 @@ function ArtworkViews({ design, language }: { design: Design; language: string }
 }
 
 export default function DesignGallery({ isOpen, onClose, initialDesignId, initialLanguage }: DesignGalleryProps) {
-  const { language: savedLanguage, setLanguage: saveLanguage } = useLanguage();
-  const language = initialLanguage || savedLanguage;
-  const setLanguage = (next: string) => {
-    if (initialDesignId && initialLanguage) {
-      window.location.href = (next === 'fr' ? '/fr/oeuvres-d-art/' : '/artworks/') + initialDesignId + '/';
-    } else { saveLanguage(next); }
-  };
+  const { language, setLanguage } = useEntryLanguage(initialLanguage);
   const [selectedDesign, setSelectedDesign] = useState<Design | null>(() => designs.find((design) => design.id === initialDesignId) || null);
   const [selectedSize, setSelectedSize] = useState<PrintSize | null>(null);
   const [selectedQuality, setSelectedQuality] = useState<PrintQuality | null>(null);
