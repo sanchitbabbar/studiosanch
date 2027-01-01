@@ -1,3 +1,4 @@
+import SearchIdentity from './components/site/SearchIdentity';
 import type { Metadata, Viewport } from 'next';
 import CookieConsent from './components/site/CookieConsent';
 
@@ -59,6 +60,7 @@ export default function RootLayout({
             }),
           }}
         />
+        <SearchIdentity />
         {children}
         <CookieConsent />
       </body>

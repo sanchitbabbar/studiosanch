@@ -25,7 +25,11 @@ export function artworkSchema(id: string, language: 'en' | 'fr') {
     creator: { '@type': 'Person', '@id': 'https://sanchitbabbar.com/#person', name: 'Sanchit Babbar', url: 'https://sanchitbabbar.com/' },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   };
-  return { '@context': 'https://schema.org', '@graph': [artwork, artworkProductSchema(id, language)] };
+  return { '@context': 'https://schema.org', '@graph': [artwork, artworkProductSchema(id, language), { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumbs`, itemListElement: [
+    { '@type': 'ListItem', position: 1, name: artworkOrigin.includes('studiosanch') ? 'Studio Sanch' : 'Sanchit Babbar', item: `${artworkOrigin}/` },
+    { '@type': 'ListItem', position: 2, name: language === 'fr' ? 'Œuvres d’art' : 'Artworks', item: `${artworkOrigin}/artworks/` },
+    { '@type': 'ListItem', position: 3, name: work.title, item: url },
+  ] }] };
 }
 
 // Prices and availability come from the same catalogue used by the visible size selector.
