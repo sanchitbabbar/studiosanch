@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './ArtworksBoutiquePanel.module.css';
 
-export default function AcquisitionInvitations({ titles, french, onSelect }: { titles: string[]; french: boolean; onSelect: (index: number) => void }) {
+export default function AcquisitionInvitations({ titles, french, onSelect, onIntent }: { titles: string[]; french: boolean; onSelect: (index: number) => void; onIntent?: (index: number) => void }) {
   const list = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState(false);
   useEffect(() => {
@@ -21,7 +21,7 @@ export default function AcquisitionInvitations({ titles, french, onSelect }: { t
       <p className={styles.previewLabel}>Acquisition</p>
       <div className={styles.invitationScroll} ref={list} data-more={more} role="group" aria-label={french ? 'Œuvres originales disponibles' : 'Available original artworks'}>
         {titles.map((title, index) => (
-          <button key={title} type="button" className={styles.auctionPreview} onClick={() => onSelect(index)}>
+          <button key={title} type="button" className={styles.auctionPreview} onPointerEnter={() => onIntent?.(index)} onFocus={() => onIntent?.(index)} onTouchStart={() => onIntent?.(index)} onClick={() => onSelect(index)}>
             <span className={styles.previewTitle}>{title}</span>
             <span className={styles.previewLabel}>{french ? 'Se renseigner' : 'Enquire'}</span>
           </button>

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { originalArtworks as acquisitionArtworks } from '../data/originalArtworks';
 import AuctionInterestForm from './AuctionInterestForm';
 import AcquisitionInvitations from './AcquisitionInvitations';
+import OriginalArtworkImage, { warmOriginalImage } from './OriginalArtworkImage';
 import FramingPreview from './FramingPreview';
 import styles from './ArtworksBoutiquePanel.module.css';
 
@@ -13,6 +14,16 @@ const originalArtworkSlugs = ['celle-qui-se-connait', 'deepa', 'instar', 'murmur
 
 
 const originalSelectionOrder = acquisitionArtworks.map((artwork, index) => ({ artwork, index })).sort((a, b) => a.artwork.minimumProposal - b.artwork.minimumProposal);
+
+function originalPreview(index: number): string {
+  const artwork = acquisitionArtworks[index];
+  return ('previewImage' in artwork && artwork.previewImage) || `/images/auctions/${originalArtworkSlugs[index]}-preview.webp`;
+}
+
+function warmOriginalPreviews() {
+  acquisitionArtworks.forEach((_, index) => warmOriginalImage(originalPreview(index)));
+  warmOriginalImage(originalSelectionOrder[0].artwork.image);
+}
 
 interface Props {
   language: string;
@@ -34,6 +45,9 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
   const [showPrintNotice, setShowPrintNotice] = useState(initialPrintNotice);
   const french = language === 'fr';
   const ArtworkHeading = initialAuction ? 'h1' : 'h2';
+  useEffect(() => {
+    if (showAuctions && !showAuctionDetail && !showInterest) warmOriginalPreviews();
+  }, [showAuctions, showAuctionDetail, showInterest]);
   const origin = useRef<{ url: string; title: string } | null>(null);
   useEffect(() => {
     origin.current = { url: location.href, title: document.title };
@@ -101,12 +115,11 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
         ) : showInterest ? (
           <AuctionInterestForm key={auctionArtwork.title} language={language} artworkTitle={auctionArtwork.title} />
         ) : showAuctions && !showAuctionDetail ? (
-          <AcquisitionInvitations titles={originalSelectionOrder.map(({ artwork }) => artwork.title)} french={french} onSelect={index => { setSelectedArtwork(originalSelectionOrder[index].index); setShowAuctionDetail(true); }} />
+          <AcquisitionInvitations titles={originalSelectionOrder.map(({ artwork }) => artwork.title)} french={french} onIntent={index => warmOriginalImage(originalSelectionOrder[index].artwork.image, 'high')} onSelect={index => { setSelectedArtwork(originalSelectionOrder[index].index); setShowAuctionDetail(true); }} />
         ) : showAuctions ? (
           <div className={styles.auctionPresentation}>
             <figure className={styles.auctionImage}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={auctionArtwork.image} alt={auctionArtwork.title} />
+              <OriginalArtworkImage key={auctionArtwork.title} src={auctionArtwork.image} preview={originalPreview(selectedArtwork)} alt={auctionArtwork.title} />
             </figure>
             <div className={styles.auctionDetails}>
               <p className={styles.auctionLabel}>{french ? 'Acquisition · Œuvre originale' : 'Acquisition · Original artwork'}</p>
@@ -125,6 +138,9 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
                   <a
                     key={artwork.title}
                     className={styles.originalPreview}
+                    onPointerEnter={() => warmOriginalImage(artwork.image, 'high')}
+                    onFocus={() => warmOriginalImage(artwork.image, 'high')}
+                    onTouchStart={() => warmOriginalImage(artwork.image, 'high')}
                     href={`${french ? '/fr' : ''}/originals/${originalArtworkSlugs[index]}/`}
                     onClick={(event) => {
                       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -139,7 +155,7 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
                   >
                     <span className={styles.originalFrame}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={'previewImage' in artwork ? artwork.previewImage : `/images/auctions/${originalArtworkSlugs[index]}-preview.webp`} alt="" width={420} height={420} loading="lazy" decoding="async" />
+                      <img src={'previewImage' in artwork ? artwork.previewImage : `/images/auctions/${originalArtworkSlugs[index]}-preview.webp`} alt="" width={420} height={420} loading="lazy" decoding="async" fetchPriority="low" />
                     </span>
                     <span>{artwork.title}</span>
                   </a>
@@ -151,7 +167,7 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
           <div className={styles.choices}>
             <a className={styles.choice} href={galleryHref} onClick={(event) => { event.preventDefault(); setShowPrintNotice(true); }}>{french ? 'Éditions d’Art' : 'Fine Art Editions'}</a>
             <span className={styles.separator} aria-hidden="true" />
-            <a className={styles.choice} href={french ? '/fr/originals/celle-qui-se-connait/' : '/originals/celle-qui-se-connait/'} onClick={(event) => { event.preventDefault(); setShowAuctions(true); }}>{french ? 'Œuvres Originales' : 'Originals'}</a>
+            <a className={styles.choice} href={french ? '/fr/originals/celle-qui-se-connait/' : '/originals/celle-qui-se-connait/'} onPointerEnter={warmOriginalPreviews} onFocus={warmOriginalPreviews} onTouchStart={warmOriginalPreviews} onClick={(event) => { event.preventDefault(); setShowAuctions(true); }}>{french ? 'Œuvres Originales' : 'Originals'}</a>
           </div>
         )}
           </motion.div>
