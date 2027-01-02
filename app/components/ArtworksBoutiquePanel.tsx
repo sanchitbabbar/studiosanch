@@ -29,18 +29,19 @@ interface Props {
   language: string;
   galleryHref: string;
   initialAuction?: boolean;
+  initialOriginalsList?: boolean;
   initialArtwork?: number;
   initialPrintNotice?: boolean;
   onBack: () => void;
   onClose: () => void;
 }
 
-export default function ArtworksBoutiquePanel({ language, galleryHref, initialAuction = false, initialArtwork = 0, initialPrintNotice = false, onBack, onClose }: Props) {
+export default function ArtworksBoutiquePanel({ language, galleryHref, initialAuction = false, initialOriginalsList = false, initialArtwork = 0, initialPrintNotice = false, onBack, onClose }: Props) {
   const [selectedArtwork, setSelectedArtwork] = useState(initialArtwork);
   const auctionArtwork = acquisitionArtworks[selectedArtwork];
   const [leaving, setLeaving] = useState(false);
-  const [showAuctions, setShowAuctions] = useState(initialAuction);
-  const [showAuctionDetail, setShowAuctionDetail] = useState(initialAuction);
+  const [showAuctions, setShowAuctions] = useState(initialAuction || initialOriginalsList);
+  const [showAuctionDetail, setShowAuctionDetail] = useState(initialAuction && !initialOriginalsList);
   const [showInterest, setShowInterest] = useState(false);
   const [showPrintNotice, setShowPrintNotice] = useState(initialPrintNotice);
   const french = language === 'fr';
@@ -59,11 +60,14 @@ export default function ArtworksBoutiquePanel({ language, galleryHref, initialAu
       const slug = originalArtworkSlugs[selectedArtwork];
       history.replaceState(history.state, '', `${french ? '/fr' : ''}/originals/${slug}/`);
       document.title = `${auctionArtwork.title} — ${french ? 'Œuvre originale' : 'Original artwork'}`;
+    } else if (showAuctions) {
+      history.replaceState(history.state, '', `${french ? '/fr' : ''}/originals/`);
+      document.title = french ? 'Œuvres originales' : 'Original works';
     } else {
       history.replaceState(history.state, '', initialAuction ? '/boutique/' : origin.current.url);
       document.title = initialAuction ? (french ? "Œuvres Originales" : "Original artworks") : origin.current.title;
     }
-  }, [showAuctionDetail, selectedArtwork, french, auctionArtwork.title, initialAuction]);
+  }, [showAuctionDetail, selectedArtwork, french, auctionArtwork.title, initialAuction, showAuctions]);
 
 
 

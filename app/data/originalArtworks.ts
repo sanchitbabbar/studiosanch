@@ -86,7 +86,7 @@ export const originalArtworks = [
     descriptionEn: songe.descriptionEn, descriptionFr: songe.descriptionFr,
     image: '/images/auctions/le-songe-oublie-original-no-logo.webp',
     previewImage: '/images/auctions/le-songe-oublie-preview-no-logo.webp',
-    minimumProposal: 40000, dimensions: '28 × 21.5 cm',
+    minimumProposal: 300000, dimensions: '28 × 21.5 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
   {
