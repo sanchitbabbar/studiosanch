@@ -99,8 +99,8 @@ export const originalArtworks = [
     descriptionEn: onde.descriptionEn, descriptionFr: onde.descriptionFr,
     image: '/images/auctions/londe-interieure-original-no-logo.webp',
     previewImage: '/images/auctions/londe-interieure-preview-no-logo.webp',
-    minimumProposal: 40000, dimensions: '28 × 21.5 cm',
-    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
+    minimumProposal: 500000, dimensions: '28 × 21.5 cm',
+    technique: 'Encre sur papier', techniqueEn: 'Ink on paper',
   },
   {
     title: eden.title, year: eden.year,
