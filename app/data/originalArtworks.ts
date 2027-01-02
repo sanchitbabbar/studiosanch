@@ -31,12 +31,13 @@ export const originalArtworks = [
   {"minimumProposal": 1000000, "dimensions": "28 × 21.5 cm", "title": "Instar", "year": "2025", "descriptionEn": "Present now in this moment—breathing, vulnerable, efflorescing like a flower, sharing life... Is what is shared felt deep within, yet what makes a sudden fog appear, luring towards past or future to compare or define? Does yielding to that sway mean crushing the blossoming rose right in front, or admiring a fallen leaf which is not even here? The curiosity in the source remains open, continuing for the feminine to be.", "descriptionFr": "Présente ici, en cet instant—respirante, vulnérable, s’épanouissant comme une fleur, offrant la vie… Ce qui est partagé est-il ressenti au plus profond, et pourtant, qu’est-ce qui fait apparaître une brume soudaine, attirant vers le passé ou l’avenir pour comparer ou définir ? Glisser dans ce penchant signifie-t-il écraser la rose en fleur juste devant soi, ou admirer une feuille morte qui n’est même pas là ? Demeure au cœur la curiosité ouverte, pour que le féminin continue d’être.", "image": "/images/auctions/instar-original.webp"},
   {
     title: murmure.title,
-    year: murmure.year,
+    year: '2024',
     descriptionEn: murmure.descriptionEn,
     descriptionFr: murmure.descriptionFr,
     image: '/images/auctions/murmure-des-petales-original.webp?v=f8351c417791',
     minimumProposal: 1600000,
     dimensions: '28 × 21.5 cm',
+    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
   {
     title: premiere.title,
@@ -58,7 +59,7 @@ export const originalArtworks = [
     title: auFil.title, year: auFil.year,
     descriptionEn: auFil.descriptionEn, descriptionFr: auFil.descriptionFr,
     image: '/images/art-prints/au-fil-de-ses-moi-display.webp',
-    minimumProposal: 80000, dimensions: '59.4 × 42 cm',
+    minimumProposal: 260000, dimensions: '59.4 × 42 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
   {
@@ -122,7 +123,7 @@ export const originalArtworks = [
     descriptionEn: insolence.descriptionEn, descriptionFr: insolence.descriptionFr,
     image: '/images/auctions/insolence-divine-original-no-logo.webp',
     previewImage: '/images/auctions/insolence-divine-preview-no-logo.webp',
-    minimumProposal: 150000, dimensions: '42 × 59.4 cm',
+    minimumProposal: 450000, dimensions: '42 × 59.4 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
 ];
