@@ -78,7 +78,7 @@ export const originalArtworks = [
     descriptionEn: ocean.descriptionEn, descriptionFr: ocean.descriptionFr,
     image: '/images/auctions/au-coeur-de-son-ocean-original-no-logo.webp',
     previewImage: '/images/auctions/au-coeur-de-son-ocean-preview-no-logo.webp',
-    minimumProposal: 60000, dimensions: '42 × 59.4 cm',
+    minimumProposal: 300000, dimensions: '42 × 59.4 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
   {
