@@ -568,6 +568,19 @@ const catalogueDesigns: Design[] = [
     sizes: printSizes,
     qualities: printQualities
   },
+  {
+    id: "insolence-divine",
+    title: "Insolence Divine",
+    descriptionFr: "",
+    descriptionEn: "",
+    image: "/images/art-prints/insolence-divine.webp",
+    displayImage: "/images/art-prints/insolence-divine-display.webp",
+    thumbnail: "/images/art-prints/insolence-divine-thumbnail.webp",
+    year: "2026",
+    technique: "Mixed media sur papier",
+    techniqueEn: "Mixed media on paper",
+    basePrice: printSizes[0].price, availablePieces: 5, sizes: printSizes, qualities: printQualities,
+  },
 ];
 
 // Keep every existing size, price and framed availability intact.

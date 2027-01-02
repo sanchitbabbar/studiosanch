@@ -9,7 +9,7 @@ import OriginalArtworkImage, { warmOriginalImage } from './OriginalArtworkImage'
 import FramingPreview from './FramingPreview';
 import styles from './ArtworksBoutiquePanel.module.css';
 
-const originalArtworkSlugs = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive', 'au-fil-de-ses-moi', 'lombre-de-la-rose', 'deesse-suave', 'au-coeur-de-son-ocean', 'le-songe-oublie', 'londe-interieure', 'leden', 'celle-qui-est'];
+const originalArtworkSlugs = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive', 'au-fil-de-ses-moi', 'lombre-de-la-rose', 'deesse-suave', 'au-coeur-de-son-ocean', 'le-songe-oublie', 'londe-interieure', 'leden', 'celle-qui-est', 'insolence-divine'];
 
 
 

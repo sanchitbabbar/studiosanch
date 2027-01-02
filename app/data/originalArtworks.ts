@@ -21,6 +21,8 @@ const eden = designs.find(item => item.id === 'leden')!;
 
 const celleQuiEst = designs.find(item => item.id === 'celle-qui-est')!;
 
+const insolence = designs.find(item => item.id === 'insolence-divine')!;
+
 export const originalArtworks = [
   ...['Celle qui se connaît', 'Deepa'].map(title => {
     const artwork = designs.find(item => item.title === title)!;
@@ -113,6 +115,14 @@ export const originalArtworks = [
     image: '/images/auctions/celle-qui-est-original-no-logo.webp',
     previewImage: '/images/auctions/celle-qui-est-preview-no-logo.webp',
     minimumProposal: 80000, dimensions: '42 × 59.4 cm',
+    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
+  },
+  {
+    title: insolence.title, year: insolence.year,
+    descriptionEn: insolence.descriptionEn, descriptionFr: insolence.descriptionFr,
+    image: '/images/auctions/insolence-divine-original-no-logo.webp',
+    previewImage: '/images/auctions/insolence-divine-preview-no-logo.webp',
+    minimumProposal: 150000, dimensions: '42 × 59.4 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
 ];

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { originalArtworks } from '../data/originalArtworks';
 const origin = 'https://studiosanch.com';
-export const originalSlugs = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive', 'au-fil-de-ses-moi', 'lombre-de-la-rose', 'deesse-suave', 'au-coeur-de-son-ocean', 'le-songe-oublie', 'londe-interieure', 'leden', 'celle-qui-est'];
+export const originalSlugs = ['celle-qui-se-connait', 'deepa', 'instar', 'murmure-des-petales', 'la-premiere-onde', 'la-ou-lon-arrive', 'au-fil-de-ses-moi', 'lombre-de-la-rose', 'deesse-suave', 'au-coeur-de-son-ocean', 'le-songe-oublie', 'londe-interieure', 'leden', 'celle-qui-est', 'insolence-divine'];
 export function originalPaths(index: number) { return { en: `${origin}/originals/${originalSlugs[index]}/`, fr: `${origin}/fr/originals/${originalSlugs[index]}/` }; }
 export function originalMetadata(index: number, language: 'en' | 'fr'): Metadata {
   const work = originalArtworks[index], french = language === 'fr', paths = originalPaths(index);
