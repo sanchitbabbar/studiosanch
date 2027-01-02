@@ -19,6 +19,8 @@ const onde = designs.find(item => item.id === '4')!;
 
 const eden = designs.find(item => item.id === 'leden')!;
 
+const celleQuiEst = designs.find(item => item.id === 'celle-qui-est')!;
+
 export const originalArtworks = [
   ...['Celle qui se connaît', 'Deepa'].map(title => {
     const artwork = designs.find(item => item.title === title)!;
@@ -103,6 +105,14 @@ export const originalArtworks = [
     image: '/images/auctions/leden-original-no-logo.webp',
     previewImage: '/images/auctions/leden-preview-no-logo.webp',
     minimumProposal: 1600000, dimensions: '28 × 21.5 cm',
+    technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
+  },
+  {
+    title: celleQuiEst.title, year: celleQuiEst.year,
+    descriptionEn: celleQuiEst.descriptionEn, descriptionFr: celleQuiEst.descriptionFr,
+    image: '/images/auctions/celle-qui-est-original-no-logo.webp',
+    previewImage: '/images/auctions/celle-qui-est-preview-no-logo.webp',
+    minimumProposal: 80000, dimensions: '42 × 59.4 cm',
     technique: 'Mixed media sur papier', techniqueEn: 'Mixed media on paper',
   },
 ];
